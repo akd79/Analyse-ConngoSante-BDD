@@ -1,0 +1,50 @@
+/// Documentation technique du modèle de données (référence interne, non utilisée dans les visuels)
+table Dictionnaire_Données
+	isHidden
+	lineageTag: d7afb2af-9373-4164-854c-f0c05e2aa015
+
+	column Table
+		dataType: string
+		lineageTag: 138e2a63-99ca-4192-a14c-05673a1270ed
+		summarizeBy: none
+		sourceColumn: Table
+
+		annotation SummarizationSetBy = Automatic
+
+	column Colonne
+		dataType: string
+		lineageTag: ebc9e090-e605-45da-8e63-bdb3ef2bab49
+		summarizeBy: none
+		sourceColumn: Colonne
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type
+		dataType: string
+		lineageTag: 28f520c4-0b85-44c0-992b-11335ada4e97
+		summarizeBy: none
+		sourceColumn: Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: 5fae6dd8-b1cc-42d1-b63d-50fef63737f3
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dictionnaire_Données = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\aagogue\Desktop\FORMATION CLAUDE\JOUIR 2\Claude pour Power BI\CongoSantePlus_Base_Donnees.xlsx"), null, true),
+				    Dictionnaire_Données_Sheet = Source{[Item="Dictionnaire_Données",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(Dictionnaire_Données_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"Table", type text}, {"Colonne", type text}, {"Type", type text}, {"Description", type text}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

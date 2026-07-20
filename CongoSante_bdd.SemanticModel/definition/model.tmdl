@@ -1,0 +1,42 @@
+model Model
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: fr-FR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["Achats_Médicaments","Calendrier","Campagnes_Sensibilisation","Classes_Thérapeutiques","Consultations","Détails_Consultations","Dictionnaire_Données","Évacuations_Sanitaires","Fabricants_Pharmaceutiques","Fournisseurs_Pharmaceutiques","Inventaires_Pharmacie","KPI_Global","KPI_Annuel","Médicaments","Objectifs_Sanitaires","Paiements","Paramètres","Patients","Personnel_Médical","Programmes_Gratuité","Relations","Retours_Médicaments","Sous_Classes_Thérapeutiques","Stocks_Pharmacie","Structures_Sanitaires"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Achats_Médicaments
+ref table Calendrier
+ref table Campagnes_Sensibilisation
+ref table Classes_Thérapeutiques
+ref table Consultations
+ref table Détails_Consultations
+ref table Dictionnaire_Données
+ref table Évacuations_Sanitaires
+ref table Fabricants_Pharmaceutiques
+ref table Fournisseurs_Pharmaceutiques
+ref table Inventaires_Pharmacie
+ref table KPI_Global
+ref table KPI_Annuel
+ref table Médicaments
+ref table Objectifs_Sanitaires
+ref table Paiements
+ref table Paramètres
+ref table Patients
+ref table Personnel_Médical
+ref table Programmes_Gratuité
+ref table Relations
+ref table Retours_Médicaments
+ref table Sous_Classes_Thérapeutiques
+ref table Stocks_Pharmacie
+ref table Structures_Sanitaires
+
+ref cultureInfo fr-FR
+

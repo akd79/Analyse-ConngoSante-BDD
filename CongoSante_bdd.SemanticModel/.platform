@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "CongoSante_bdd"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "4bd7bff4-da94-44fb-9af8-e06eaa52075b"
+  }
+}

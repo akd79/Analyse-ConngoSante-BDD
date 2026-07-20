@@ -1,0 +1,157 @@
+table Achats_Médicaments
+	lineageTag: 9bd49279-6d37-47a7-b4e9-67fdeb9eab32
+
+	/// Montant total des commandes passées aux fournisseurs pharmaceutiques
+	measure 'Montant Total Achats USD' = SUM('Achats_Médicaments'[Montant_Total])
+		formatString: $#,##0
+		displayFolder: Approvisionnement
+		lineageTag: 2017ce94-9868-4819-bf13-dba4c8a1a741
+
+	/// Nombre total de commandes passées
+	measure 'Nombre de Commandes' = COUNTROWS('Achats_Médicaments')
+		formatString: #,##0
+		displayFolder: Approvisionnement
+		lineageTag: 14571cef-552c-482b-aa97-382d0780ffa8
+
+	/// Commandes livrées après la date prévue
+	measure 'Nombre Livraisons en Retard' = CALCULATE(COUNTROWS('Achats_Médicaments'), 'Achats_Médicaments'[Statut] = "Livré en Retard")
+		formatString: #,##0
+		displayFolder: Approvisionnement
+		lineageTag: 8139803e-05bb-4196-8366-006a0a6b55fe
+
+	/// Part des commandes livrées en retard sur le total des commandes
+	measure 'Taux Livraison en Retard %' = DIVIDE([Nombre Livraisons en Retard], COUNTROWS('Achats_Médicaments'))
+		formatString: 0.0%
+		displayFolder: Approvisionnement
+		lineageTag: 16e9d68a-36a9-4487-8538-8624ed3e9301
+
+	/// Retard moyen constaté, en jours, toutes commandes confondues
+	measure 'Retard Moyen Jours' = AVERAGE('Achats_Médicaments'[Retard_Jours])
+		formatString: #,##0.0
+		displayFolder: Approvisionnement
+		lineageTag: bd08dfa2-61ac-4bea-ac65-2447bfec0361
+
+	column ID_Achat
+		dataType: string
+		lineageTag: f4bae2d7-9b5b-4c30-82a3-5fedcc5e8e3f
+		summarizeBy: none
+		sourceColumn: ID_Achat
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Fournisseur
+		dataType: string
+		lineageTag: 878ef7ac-510e-4b19-a71e-5a3a88a21bc9
+		summarizeBy: none
+		sourceColumn: ID_Fournisseur
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Médicament
+		dataType: string
+		lineageTag: b8cedb39-9fcb-4e6b-aafc-cfeca1d1753c
+		summarizeBy: none
+		sourceColumn: ID_Médicament
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Structure
+		dataType: string
+		lineageTag: 16325a68-90ff-448a-b1f4-ff299169e5be
+		summarizeBy: none
+		sourceColumn: ID_Structure
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date_Commande_Fournisseur
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 59c1d71d-a200-4280-9ea4-48c7b9e3c394
+		summarizeBy: none
+		sourceColumn: Date_Commande_Fournisseur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Date_Livraison_Prévue
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: d145461c-0435-483f-92d7-1e89b7733c33
+		summarizeBy: none
+		sourceColumn: Date_Livraison_Prévue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Date_Livraison_Réelle
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: e99b1451-3d2c-4b25-bd06-1045e0b332f9
+		summarizeBy: none
+		sourceColumn: Date_Livraison_Réelle
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Quantité
+		dataType: int64
+		formatString: 0
+		lineageTag: 378b84d3-4432-4b33-a1a4-272be338d069
+		summarizeBy: sum
+		sourceColumn: Quantité
+
+		annotation SummarizationSetBy = Automatic
+
+	column Coût_Unitaire
+		dataType: double
+		lineageTag: 8c88ad13-0713-44fd-b862-6a19110c5384
+		summarizeBy: sum
+		sourceColumn: Coût_Unitaire
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Montant_Total
+		dataType: double
+		lineageTag: 434bb00f-a3fc-421b-876a-5d04b5bb0f4d
+		summarizeBy: sum
+		sourceColumn: Montant_Total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Statut
+		dataType: string
+		lineageTag: 5f82f8e9-564a-4746-af1d-076efa2670fd
+		summarizeBy: none
+		sourceColumn: Statut
+
+		annotation SummarizationSetBy = Automatic
+
+	column Retard_Jours
+		dataType: int64
+		formatString: 0
+		lineageTag: d1b759ad-73ea-4529-90ae-002d4f883d00
+		summarizeBy: sum
+		sourceColumn: Retard_Jours
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Achats_Médicaments = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\aagogue\Desktop\FORMATION CLAUDE\JOUIR 2\Claude pour Power BI\CongoSantePlus_Base_Donnees.xlsx"), null, true),
+				    Achats_Médicaments_Sheet = Source{[Item="Achats_Médicaments",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(Achats_Médicaments_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"ID_Achat", type text}, {"ID_Fournisseur", type text}, {"ID_Médicament", type text}, {"ID_Structure", type text}, {"Date_Commande_Fournisseur", type date}, {"Date_Livraison_Prévue", type date}, {"Date_Livraison_Réelle", type date}, {"Quantité", Int64.Type}, {"Coût_Unitaire", type number}, {"Montant_Total", type number}, {"Statut", type text}, {"Retard_Jours", Int64.Type}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

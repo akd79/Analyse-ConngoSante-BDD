@@ -1,0 +1,139 @@
+table Programmes_Gratuité
+	lineageTag: afadc9d7-6ad4-4a4c-a9e4-499f9fbaded4
+
+	/// Nombre total de programmes de gratuité/subvention mis en place
+	measure 'Nombre de Programmes' = COUNTROWS('Programmes_Gratuité')
+		formatString: #,##0
+		displayFolder: Programmes Sociaux
+		lineageTag: dc008654-eb22-434f-acfe-26166bdb8956
+
+	/// Programmes actuellement actifs
+	measure 'Nombre Programmes Actifs' = CALCULATE([Nombre de Programmes], 'Programmes_Gratuité'[Statut] = "Active")
+		formatString: #,##0
+		displayFolder: Programmes Sociaux
+		lineageTag: f4db093c-1295-473c-b2bb-bdd6428cde3a
+
+	/// Taux de subvention moyen accordé sur les programmes
+	measure 'Taux Subvention Moyen %' = AVERAGE('Programmes_Gratuité'[Taux_Subvention_%])
+		formatString: 0.0%
+		displayFolder: Programmes Sociaux
+		lineageTag: e5c8e327-ea41-4b8e-81b3-d804143da2d5
+
+	column ID_Programme
+		dataType: string
+		lineageTag: cdadb1e1-88a6-426d-aeb7-99e8e5a0ed58
+		summarizeBy: none
+		sourceColumn: ID_Programme
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nom_Programme
+		dataType: string
+		lineageTag: 1916285f-f144-48c4-a92a-4f9b4ea9e5e2
+		summarizeBy: none
+		sourceColumn: Nom_Programme
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type_Programme
+		dataType: string
+		lineageTag: f9297e6f-db89-490b-a2ba-8be27d1cb331
+		summarizeBy: none
+		sourceColumn: Type_Programme
+
+		annotation SummarizationSetBy = Automatic
+
+	column Année
+		dataType: int64
+		formatString: 0
+		lineageTag: d912395b-0237-42b5-8f31-c12ab16737b3
+		summarizeBy: none
+		sourceColumn: Année
+
+		annotation SummarizationSetBy = Automatic
+
+	column Classe_Ciblée
+		dataType: string
+		lineageTag: f89102d8-0244-475b-bb62-d688dc201f36
+		summarizeBy: none
+		sourceColumn: Classe_Ciblée
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Structure_Ciblée
+		dataType: string
+		lineageTag: 8d03d4af-3611-45ad-af42-666f31b75552
+		summarizeBy: none
+		sourceColumn: ID_Structure_Ciblée
+
+		annotation SummarizationSetBy = Automatic
+
+	column Canal_Ciblé
+		dataType: string
+		lineageTag: 290451bf-79a0-4cc0-aa30-8a389d02e484
+		summarizeBy: none
+		sourceColumn: Canal_Ciblé
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date_Début
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: d574e6c0-b334-4b0e-ae0d-1fc53fe83966
+		summarizeBy: none
+		sourceColumn: Date_Début
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Date_Fin
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 4116afb3-2932-4989-a0f1-95dfec8b61bf
+		summarizeBy: none
+		sourceColumn: Date_Fin
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Taux_Subvention_%
+		dataType: double
+		lineageTag: 71474241-1e65-4472-a6ea-5d3e85250f30
+		summarizeBy: none
+		sourceColumn: Taux_Subvention_%
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Code_Programme
+		dataType: string
+		lineageTag: b5a0adb7-871c-4284-9c7c-5e7310dcffa8
+		summarizeBy: none
+		sourceColumn: Code_Programme
+
+		annotation SummarizationSetBy = Automatic
+
+	column Statut
+		dataType: string
+		lineageTag: c078a584-1449-4d84-96a9-ea4ecf213d60
+		summarizeBy: none
+		sourceColumn: Statut
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Programmes_Gratuité = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\aagogue\Desktop\FORMATION CLAUDE\JOUIR 2\Claude pour Power BI\CongoSantePlus_Base_Donnees.xlsx"), null, true),
+				    Programmes_Gratuité_Sheet = Source{[Item="Programmes_Gratuité",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(Programmes_Gratuité_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"ID_Programme", type text}, {"Nom_Programme", type text}, {"Type_Programme", type text}, {"Année", Int64.Type}, {"Classe_Ciblée", type text}, {"ID_Structure_Ciblée", type text}, {"Canal_Ciblé", type text}, {"Date_Début", type date}, {"Date_Fin", type date}, {"Taux_Subvention_%", type number}, {"Code_Programme", type text}, {"Statut", type text}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

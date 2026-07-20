@@ -1,0 +1,143 @@
+table Retours_Médicaments
+	lineageTag: 03cdb784-9ccc-49e5-a7dc-295eb7855a0f
+
+	/// Nombre total de retours de médicaments enregistrés
+	measure 'Nombre de Retours' = COUNTROWS('Retours_Médicaments')
+		formatString: #,##0
+		displayFolder: Pharmacie
+		lineageTag: 3f1dd24c-a8c6-461f-9f06-b23f5effae88
+
+	/// Quantité totale d'unités de médicaments retournées
+	measure 'Quantité Totale Retournée' = SUM('Retours_Médicaments'[Quantité_Retournée])
+		formatString: #,##0
+		displayFolder: Pharmacie
+		lineageTag: 2f4e1342-eb67-4e8e-ad84-75a9790b5083
+
+	/// Montant total remboursé aux patients suite à un retour
+	measure 'Montant Total Remboursé USD' = SUM('Retours_Médicaments'[Montant_Remboursé])
+		formatString: $#,##0
+		displayFolder: Pharmacie
+		lineageTag: a37cc284-c72d-40ed-82b5-7c1a1b48e61c
+
+	/// Part des unités délivrées qui reviennent en retour (indicateur qualité de dispensation)
+	measure 'Taux Retour Médicaments %' = DIVIDE([Quantité Totale Retournée], SUM('Détails_Consultations'[Quantité]))
+		formatString: 0.0%
+		displayFolder: Pharmacie
+		lineageTag: 0aa11669-8599-4759-b057-09f7a7f3f569
+
+	column ID_Retour
+		dataType: string
+		lineageTag: d8537682-891a-41bd-a223-5bac5e2af566
+		summarizeBy: none
+		sourceColumn: ID_Retour
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Consultation
+		dataType: string
+		lineageTag: 9ee8ef4e-f853-43f4-9866-ac9abb8226b3
+		summarizeBy: none
+		sourceColumn: ID_Consultation
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Détail
+		dataType: string
+		lineageTag: 2d299386-eaca-45ef-80ce-21615d7cd628
+		summarizeBy: none
+		sourceColumn: ID_Détail
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Médicament
+		dataType: string
+		lineageTag: c3f8c785-9e37-4c69-b127-ed2a26d843b4
+		summarizeBy: none
+		sourceColumn: ID_Médicament
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Patient
+		dataType: string
+		lineageTag: b1c36b82-14ba-4058-883a-5ade9f3df598
+		summarizeBy: none
+		sourceColumn: ID_Patient
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Structure
+		dataType: string
+		lineageTag: 98843449-9040-4b51-952d-060790384617
+		summarizeBy: none
+		sourceColumn: ID_Structure
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date_Retour
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 0a2be1d6-c38b-415b-bfc7-ad8b9dbed9b2
+		summarizeBy: none
+		sourceColumn: Date_Retour
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Motif_Retour
+		dataType: string
+		lineageTag: 2a4072b7-0762-4a36-8d1f-753c81892cd2
+		summarizeBy: none
+		sourceColumn: Motif_Retour
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantité_Retournée
+		dataType: int64
+		formatString: 0
+		lineageTag: 94c1c01a-5ab8-417f-a1fb-70de92672901
+		summarizeBy: sum
+		sourceColumn: Quantité_Retournée
+
+		annotation SummarizationSetBy = Automatic
+
+	column Statut_Retour
+		dataType: string
+		lineageTag: c22483bd-ff86-47ba-8518-209f692cbf80
+		summarizeBy: none
+		sourceColumn: Statut_Retour
+
+		annotation SummarizationSetBy = Automatic
+
+	column Montant_Remboursé
+		dataType: double
+		lineageTag: 1fb314cc-c8d6-44d6-8dba-9118f58e1d10
+		summarizeBy: sum
+		sourceColumn: Montant_Remboursé
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Réintégration_Stock
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4535e646-5109-4beb-a44e-6eaeb4fad056
+		summarizeBy: none
+		sourceColumn: Réintégration_Stock
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Retours_Médicaments = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\aagogue\Desktop\FORMATION CLAUDE\JOUIR 2\Claude pour Power BI\CongoSantePlus_Base_Donnees.xlsx"), null, true),
+				    Retours_Médicaments_Sheet = Source{[Item="Retours_Médicaments",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(Retours_Médicaments_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"ID_Retour", type text}, {"ID_Consultation", type text}, {"ID_Détail", type text}, {"ID_Médicament", type text}, {"ID_Patient", type text}, {"ID_Structure", type text}, {"Date_Retour", type date}, {"Motif_Retour", type text}, {"Quantité_Retournée", Int64.Type}, {"Statut_Retour", type text}, {"Montant_Remboursé", type number}, {"Réintégration_Stock", type logical}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

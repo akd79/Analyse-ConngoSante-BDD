@@ -1,0 +1,119 @@
+table Paiements
+	lineageTag: d17062d3-0f8d-43a2-a535-f7c492ec50af
+
+	/// Montant total effectivement encaissé auprès des patients
+	measure 'Montant Total Payé USD' = SUM('Paiements'[Montant_Payé])
+		formatString: $#,##0
+		displayFolder: Finance
+		lineageTag: 74cc822e-74db-4b24-8679-8dd6ee810db1
+
+	/// Montant total facturé aux patients (dû)
+	measure 'Montant Total Dû USD' = SUM('Paiements'[Montant_Consultation])
+		formatString: $#,##0
+		displayFolder: Finance
+		lineageTag: e653d7dc-28d6-46ca-89e6-e7b66e039649
+
+	/// Part des montants facturés effectivement recouvrés
+	measure 'Taux de Recouvrement %' = DIVIDE([Montant Total Payé USD], [Montant Total Dû USD])
+		formatString: 0.0%
+		displayFolder: Finance
+		lineageTag: ccf53f58-b74e-47d2-9ad9-7dfb18ae9ac6
+
+	/// Paiements dont l'encaissement est toujours en attente
+	measure 'Nombre Paiements en Attente' = CALCULATE(COUNTROWS('Paiements'), 'Paiements'[Statut_Paiement] = "En Attente")
+		formatString: #,##0
+		displayFolder: Finance
+		lineageTag: 8af63186-ca6d-4d75-a90d-258af3437d23
+
+	column ID_Paiement
+		dataType: string
+		lineageTag: 282a1cc4-81d6-412c-9bae-d15892c45934
+		summarizeBy: none
+		sourceColumn: ID_Paiement
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Consultation
+		dataType: string
+		lineageTag: fff50e95-3721-45a8-8e86-440d9ae00e98
+		summarizeBy: none
+		sourceColumn: ID_Consultation
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Patient
+		dataType: string
+		lineageTag: c2acc4dd-0546-4f64-bd20-15c9ecbda2aa
+		summarizeBy: none
+		sourceColumn: ID_Patient
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date_Paiement
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 79229946-234e-4135-9d1a-c6bf67fd5e4b
+		summarizeBy: none
+		sourceColumn: Date_Paiement
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Mode_Paiement
+		dataType: string
+		lineageTag: 9813293a-8f12-4af1-a7b9-7e41f2eb1571
+		summarizeBy: none
+		sourceColumn: Mode_Paiement
+
+		annotation SummarizationSetBy = Automatic
+
+	column Montant_Consultation
+		dataType: double
+		lineageTag: f648169a-42ec-4e62-8761-c55cedede26d
+		summarizeBy: sum
+		sourceColumn: Montant_Consultation
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Montant_Payé
+		dataType: double
+		lineageTag: 5e80f86f-289e-4f2a-836a-6408dac1b58c
+		summarizeBy: sum
+		sourceColumn: Montant_Payé
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Statut_Paiement
+		dataType: string
+		lineageTag: 8c93aa80-2ef9-4b46-bf55-834ecf873db1
+		summarizeBy: none
+		sourceColumn: Statut_Paiement
+
+		annotation SummarizationSetBy = Automatic
+
+	column Référence_Transaction
+		dataType: string
+		lineageTag: 19d9fedf-26b6-40f0-9343-fb80cbba9000
+		summarizeBy: none
+		sourceColumn: Référence_Transaction
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Paiements = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\aagogue\Desktop\FORMATION CLAUDE\JOUIR 2\Claude pour Power BI\CongoSantePlus_Base_Donnees.xlsx"), null, true),
+				    Paiements_Sheet = Source{[Item="Paiements",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(Paiements_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"ID_Paiement", type text}, {"ID_Consultation", type text}, {"ID_Patient", type text}, {"Date_Paiement", type date}, {"Mode_Paiement", type text}, {"Montant_Consultation", type number}, {"Montant_Payé", type number}, {"Statut_Paiement", type text}, {"Référence_Transaction", type text}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,170 @@
+table Objectifs_Sanitaires
+	lineageTag: 42738951-a7c3-4aaa-9889-3d720a3f31bb
+
+	/// Somme des objectifs de recettes fixés (structures et personnel confondus)
+	measure 'Objectif Montant Total USD' = SUM('Objectifs_Sanitaires'[Objectif_Montant_USD])
+		formatString: $#,##0
+		displayFolder: Objectifs
+		lineageTag: 5e546edb-afc3-424f-80e2-4bf231364b15
+
+	/// Somme des montants réellement réalisés face aux objectifs fixés
+	measure 'Réalisé Montant Total USD' = SUM('Objectifs_Sanitaires'[Réalisé_Montant_USD])
+		formatString: $#,##0
+		displayFolder: Objectifs
+		lineageTag: b1f1f8a4-c137-466c-ae9a-ccbbd5ecfeb7
+
+	/// Taux de réalisation global, pondéré par les montants (Réalisé / Objectif)
+	measure 'Taux de Réalisation %' = DIVIDE([Réalisé Montant Total USD], [Objectif Montant Total USD])
+		formatString: 0.0%
+		displayFolder: Objectifs
+		lineageTag: d194419d-7ea7-4337-abc8-225829385c22
+
+	/// Nombre d'objectifs (structure ou personnel) où le réalisé atteint ou dépasse la cible
+	measure 'Nombre Objectifs Atteints' = CALCULATE(COUNTROWS('Objectifs_Sanitaires'), 'Objectifs_Sanitaires'[Taux_Réalisation] >= 1)
+		formatString: #,##0
+		displayFolder: Objectifs
+		lineageTag: b985f96e-d866-461f-9fd9-b6d0fd4040d1
+
+	/// Part des objectifs individuels/structures atteints sur le total fixé
+	measure 'Taux Atteinte Objectifs %' = DIVIDE([Nombre Objectifs Atteints], COUNTROWS('Objectifs_Sanitaires'))
+		formatString: 0.0%
+		displayFolder: Objectifs
+		lineageTag: 8d13b611-d6da-4aa0-9b3c-4defa4d97071
+
+	/// Total des primes de performance versées ou dues
+	measure 'Primes Totales USD' = SUM('Objectifs_Sanitaires'[Prime_USD])
+		formatString: $#,##0
+		displayFolder: Objectifs
+		lineageTag: c840cf62-4cb1-466b-b6f2-e7ec9bca07ba
+
+	/// Nombre d'objectifs (structure ou personnel) où le réalisé reste en-deçà de la cible
+	measure 'Nombre Objectifs Non Atteints' = COUNTROWS('Objectifs_Sanitaires') - [Nombre Objectifs Atteints]
+		formatString: #,##0
+		displayFolder: Objectifs
+		lineageTag: 1e337166-90c7-4e4d-a20f-b0e23de88417
+
+	/// Écart entre le réalisé et l'objectif fixé (positif = dépassement, négatif = manque)
+	measure 'Écart Objectif USD' = [Réalisé Montant Total USD] - [Objectif Montant Total USD]
+		formatString: $#,##0;-$#,##0
+		displayFolder: Objectifs
+		lineageTag: 7730711f-7920-49ba-a49e-8a2427c58a21
+
+	column ID_Objectif
+		dataType: string
+		isHidden
+		lineageTag: 692861ae-3442-4b2a-8e99-a790f0b9d1c4
+		summarizeBy: none
+		sourceColumn: ID_Objectif
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type_Cible
+		dataType: string
+		lineageTag: 091979f0-05dd-473f-b509-938cc1ba1da3
+		summarizeBy: none
+		sourceColumn: Type_Cible
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Cible
+		dataType: string
+		isHidden
+		lineageTag: 498106fb-c787-4828-b43b-410dbe43661f
+		summarizeBy: none
+		sourceColumn: ID_Cible
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Nom lisible de la cible (structure ou agent), résolu selon Type_Cible car ID_Cible référence deux tables différentes
+	column Nom_Cible =
+			IF(
+			    'Objectifs_Sanitaires'[Type_Cible] = "Structure",
+			    LOOKUPVALUE('Structures_Sanitaires'[Nom_Structure], 'Structures_Sanitaires'[ID_Structure], 'Objectifs_Sanitaires'[ID_Cible]),
+			    LOOKUPVALUE('Personnel_Médical'[Prénom], 'Personnel_Médical'[ID_Personnel], 'Objectifs_Sanitaires'[ID_Cible]) & " " & LOOKUPVALUE('Personnel_Médical'[Nom], 'Personnel_Médical'[ID_Personnel], 'Objectifs_Sanitaires'[ID_Cible])
+			)
+		lineageTag: 3e4f5a6b-7c8d-4e3f-a041-5b6c7d8e9f0a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Année
+		dataType: int64
+		formatString: 0
+		lineageTag: 92fdedeb-bc71-4c4e-aaef-61891130f283
+		summarizeBy: none
+		sourceColumn: Année
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		dataType: int64
+		formatString: 0
+		lineageTag: cb26638f-99c8-4bb3-8a3f-88a7c76b7a08
+		summarizeBy: none
+		sourceColumn: Trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column Objectif_Montant_USD
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e268d2c2-38ea-4a81-ad68-396efbdeae01
+		summarizeBy: sum
+		sourceColumn: Objectif_Montant_USD
+
+		annotation SummarizationSetBy = Automatic
+
+	column Réalisé_Montant_USD
+		dataType: double
+		isHidden
+		lineageTag: 202e0c59-eb24-4b99-b48e-fc6be97c7433
+		summarizeBy: sum
+		sourceColumn: Réalisé_Montant_USD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Taux_Réalisation
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 5ff3c16f-debb-4d76-b383-ddbbaef91e25
+		summarizeBy: none
+		sourceColumn: Taux_Réalisation
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Statut
+		dataType: string
+		lineageTag: 7c65e5c3-3c38-4905-8371-69124130c464
+		summarizeBy: none
+		sourceColumn: Statut
+
+		annotation SummarizationSetBy = Automatic
+
+	column Prime_USD
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c9ce7ef8-c198-44cf-9d9d-996d844bc38a
+		summarizeBy: sum
+		sourceColumn: Prime_USD
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Objectifs_Sanitaires = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\aagogue\Desktop\FORMATION CLAUDE\JOUIR 2\Claude pour Power BI\CongoSantePlus_Base_Donnees.xlsx"), null, true),
+				    Objectifs_Sanitaires_Sheet = Source{[Item="Objectifs_Sanitaires",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(Objectifs_Sanitaires_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"ID_Objectif", type text}, {"Type_Cible", type text}, {"ID_Cible", type text}, {"Année", Int64.Type}, {"Trimestre", Int64.Type}, {"Objectif_Montant_USD", Int64.Type}, {"Réalisé_Montant_USD", type number}, {"Taux_Réalisation", type number}, {"Statut", type text}, {"Prime_USD", Int64.Type}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

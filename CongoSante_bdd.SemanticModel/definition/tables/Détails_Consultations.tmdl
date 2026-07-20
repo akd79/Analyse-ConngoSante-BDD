@@ -1,0 +1,157 @@
+table Détails_Consultations
+	lineageTag: 72835525-3c55-4634-8d6b-7b1113c47366
+
+	column ID_Détail
+		dataType: string
+		lineageTag: 925d7b73-5cb6-44cf-8c72-aa0e9b6c7917
+		summarizeBy: none
+		sourceColumn: ID_Détail
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Consultation
+		dataType: string
+		lineageTag: 396710cf-0001-4dda-88b3-34c2cc86305a
+		summarizeBy: none
+		sourceColumn: ID_Consultation
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Médicament
+		dataType: string
+		lineageTag: 6cc46590-beab-4730-8f2c-b587ab863bfe
+		summarizeBy: none
+		sourceColumn: ID_Médicament
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantité
+		dataType: int64
+		formatString: 0
+		lineageTag: 2083edc6-ade4-434d-a87d-e7ff5e72ccef
+		summarizeBy: sum
+		sourceColumn: Quantité
+
+		annotation SummarizationSetBy = Automatic
+
+	column Classe_Thérapeutique
+		dataType: string
+		lineageTag: 7b11a7b3-ed8c-48a3-9b22-70cf5786b11b
+		summarizeBy: none
+		sourceColumn: Classe_Thérapeutique
+
+		annotation SummarizationSetBy = Automatic
+
+	column Prix_Unitaire
+		dataType: double
+		lineageTag: 72ae6be7-a4ad-4344-a88f-847261005dbf
+		summarizeBy: sum
+		sourceColumn: Prix_Unitaire
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Coût_Unitaire
+		dataType: double
+		lineageTag: abcc07ae-5a5b-45f0-9665-dc16164755b0
+		summarizeBy: sum
+		sourceColumn: Coût_Unitaire
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TVA_Taux
+		dataType: double
+		lineageTag: 3e96dc3b-ead1-42ba-bf6f-956cac49ccac
+		summarizeBy: sum
+		sourceColumn: TVA_Taux
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Remise_%
+		dataType: double
+		lineageTag: 0e97ad3c-51db-48fb-ac6e-5cc5dfccc100
+		summarizeBy: sum
+		sourceColumn: Remise_%
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Montant_Ligne_TTC
+		dataType: double
+		lineageTag: d6bf890b-962f-4d41-abf4-65320a6a5203
+		summarizeBy: sum
+		sourceColumn: Montant_Ligne_TTC
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Montant_Ligne_HT
+		dataType: double
+		lineageTag: 0ac69deb-c747-4194-8cdd-6f0ac5d74cfc
+		summarizeBy: sum
+		sourceColumn: Montant_Ligne_HT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TVA_Ligne
+		dataType: double
+		lineageTag: 72cf2dc3-d299-4283-ac45-3c8cfc66730d
+		summarizeBy: sum
+		sourceColumn: TVA_Ligne
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Coût_Ligne
+		dataType: double
+		lineageTag: 295bfe5f-94db-46e5-95d6-66495424809a
+		summarizeBy: sum
+		sourceColumn: Coût_Ligne
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Excédent_Ligne
+		dataType: double
+		lineageTag: 1e47da6d-0ce3-4479-9c40-bac9c8f0e9bd
+		summarizeBy: sum
+		sourceColumn: Excédent_Ligne
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Montant_Brut_Ligne
+		dataType: double
+		lineageTag: c00b4c08-d637-484c-8bb9-8b15f95ae40a
+		summarizeBy: sum
+		sourceColumn: Montant_Brut_Ligne
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Détails_Consultations = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\aagogue\Desktop\FORMATION CLAUDE\JOUIR 2\Claude pour Power BI\CongoSantePlus_Base_Donnees.xlsx"), null, true),
+				    Détails_Consultations_Sheet = Source{[Item="Détails_Consultations",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(Détails_Consultations_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"ID_Détail", type text}, {"ID_Consultation", type text}, {"ID_Médicament", type text}, {"Quantité", Int64.Type}, {"Classe_Thérapeutique", type text}, {"Prix_Unitaire", type number}, {"Coût_Unitaire", type number}, {"TVA_Taux", type number}, {"Remise_%", type number}, {"Montant_Ligne_TTC", type number}, {"Montant_Ligne_HT", type number}, {"TVA_Ligne", type number}, {"Coût_Ligne", type number}, {"Excédent_Ligne", type number}, {"Montant_Brut_Ligne", type number}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

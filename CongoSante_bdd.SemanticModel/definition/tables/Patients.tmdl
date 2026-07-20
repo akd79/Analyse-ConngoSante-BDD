@@ -1,0 +1,386 @@
+table Patients
+	lineageTag: 8ff1f9c0-3e9d-46d5-b36d-e161b5592d06
+
+	/// Nombre total de patients enregistrés dans la base
+	measure 'Nombre de Patients' = COUNTROWS('Patients')
+		formatString: #,##0
+		displayFolder: Patients
+		lineageTag: e2c8ac08-46e3-408e-b5d1-fb2c9076c608
+
+	/// Patients identifiés comme suivis pour une pathologie chronique
+	measure 'Nombre Patients Chroniques' = CALCULATE([Nombre de Patients], 'Patients'[Patient_Chronique] = TRUE())
+		formatString: #,##0
+		displayFolder: Patients
+		lineageTag: 9a9ff323-7d46-4bdf-8bed-14e3c4783d72
+
+	/// Part des patients chroniques dans la patientèle totale
+	measure 'Taux Patients Chroniques %' = DIVIDE([Nombre Patients Chroniques], [Nombre de Patients])
+		formatString: 0.0%
+		displayFolder: Patients
+		lineageTag: 0d89e977-9f95-4211-919b-efbbd9f72534
+
+	/// Patients actifs (ont consulté récemment, hors perdus de vue/jamais consultés)
+	measure 'Nombre Patients Actifs' = CALCULATE([Nombre de Patients], 'Patients'[Statut] = "Actif")
+		formatString: #,##0
+		displayFolder: Patients
+		lineageTag: d680ecc6-eb79-46c2-a2c3-b4755a33536d
+
+	/// Patients dont le suivi s'est interrompu (aucune visite récente)
+	measure 'Nombre Patients Perdus de Vue' = CALCULATE([Nombre de Patients], 'Patients'[Statut] = "Perdu de Vue")
+		formatString: #,##0
+		displayFolder: Patients
+		lineageTag: 4e3e20f8-7ed4-4c76-9584-0ccf62f5464f
+
+	/// Patients dont la première consultation tombe dans la période filtrée (via relation virtuelle sur la table Calendrier)
+	measure 'Nombre Nouveaux Patients' = CALCULATE([Nombre de Patients], TREATAS(VALUES('Calendrier'[Date]), 'Patients'[Date_Première_Consultation]))
+		formatString: #,##0
+		displayFolder: Patients
+		lineageTag: d04c14fc-cffe-4eb3-bc39-ef0020298f7e
+
+	/// Valeur vie patient moyenne (revenus cumulés générés par patient)
+	measure 'Valeur Vie Patient Moyenne USD' = AVERAGE('Patients'[Valeur_Vie_Patient_USD])
+		formatString: $#,##0
+		displayFolder: Patients
+		lineageTag: 68c449d3-1239-408c-8160-21f2638efc88
+
+	/// Score moyen d'observance au traitement (0-100)
+	measure 'Score Observance Moyen' = AVERAGE('Patients'[Score_Observance])
+		formatString: #,##0.0
+		displayFolder: Patients
+		lineageTag: ff65ef3f-b3f4-4095-9ec9-4248f80ff12c
+
+	column ID_Patient
+		dataType: string
+		lineageTag: 69c26072-daaf-44a6-a550-56b3c1089dd6
+		summarizeBy: none
+		sourceColumn: ID_Patient
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nom
+		dataType: string
+		lineageTag: 121b3b58-5287-4b63-8e37-ddf7978c352c
+		summarizeBy: none
+		sourceColumn: Nom
+
+		annotation SummarizationSetBy = Automatic
+
+	column Prénom
+		dataType: string
+		lineageTag: be5a574a-8996-4056-9ba3-0f9bc182e79a
+		summarizeBy: none
+		sourceColumn: Prénom
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sexe
+		dataType: string
+		lineageTag: f8f2cac1-e272-43cf-b13d-3a2344eeddb1
+		summarizeBy: none
+		sourceColumn: Sexe
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date_Naissance
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: cada3e4f-651f-4191-b952-f2c60d9a200e
+		summarizeBy: none
+		sourceColumn: Date_Naissance
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Âge
+		dataType: int64
+		formatString: 0
+		lineageTag: d137620d-5d59-47fb-b2e1-3779048a4a35
+		summarizeBy: sum
+		sourceColumn: Âge
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tranche_Age
+		dataType: string
+		lineageTag: 7ae6b688-b83d-47c5-953d-c3c49ecaae26
+		summarizeBy: none
+		sourceColumn: Tranche_Age
+
+		annotation SummarizationSetBy = Automatic
+
+	column Téléphone
+		dataType: int64
+		formatString: 0
+		lineageTag: faec69d3-105e-417e-bcb0-cc68002dda20
+		summarizeBy: sum
+		sourceColumn: Téléphone
+
+		annotation SummarizationSetBy = Automatic
+
+	column Email
+		dataType: string
+		lineageTag: 4d055471-0ec7-4766-a0eb-e4563bacf090
+		summarizeBy: none
+		sourceColumn: Email
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ville
+		dataType: string
+		lineageTag: 57ea9008-062d-42f5-93c0-55127da2a5a4
+		summarizeBy: none
+		sourceColumn: Ville
+
+		annotation SummarizationSetBy = Automatic
+
+	column Province
+		dataType: string
+		lineageTag: 3a4e5ef9-a36f-4101-9195-fa1a126624d1
+		summarizeBy: none
+		sourceColumn: Province
+
+		annotation SummarizationSetBy = Automatic
+
+	column Commune
+		dataType: string
+		lineageTag: 10b51b34-5d63-4d67-b93a-77c6757ecfc6
+		summarizeBy: none
+		sourceColumn: Commune
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quartier
+		dataType: string
+		lineageTag: eab05f63-a548-4390-a4f8-c416e639dd81
+		summarizeBy: none
+		sourceColumn: Quartier
+
+		annotation SummarizationSetBy = Automatic
+
+	column Profession
+		dataType: string
+		lineageTag: f641f50c-7803-4757-a41c-a8fb77b03345
+		summarizeBy: none
+		sourceColumn: Profession
+
+		annotation SummarizationSetBy = Automatic
+
+	column Employeur
+		dataType: string
+		lineageTag: a0d99a4e-27b2-4fff-8717-6cf67a7a8e29
+		summarizeBy: none
+		sourceColumn: Employeur
+
+		annotation SummarizationSetBy = Automatic
+
+	column Secteur_Activité
+		dataType: string
+		lineageTag: f13a38a6-513e-4972-838e-c445aa792962
+		summarizeBy: none
+		sourceColumn: Secteur_Activité
+
+		annotation SummarizationSetBy = Automatic
+
+	column Revenu_Mensuel_USD
+		dataType: int64
+		formatString: 0
+		lineageTag: 26e9e378-5ee2-449a-829e-a583a13c22c7
+		summarizeBy: sum
+		sourceColumn: Revenu_Mensuel_USD
+
+		annotation SummarizationSetBy = Automatic
+
+	column Catégorie_Socioprofessionnelle
+		dataType: string
+		lineageTag: cdc26a57-6854-4b1c-8df7-7a3667656877
+		summarizeBy: none
+		sourceColumn: Catégorie_Socioprofessionnelle
+
+		annotation SummarizationSetBy = Automatic
+
+	column Groupe_Sanguin
+		dataType: string
+		lineageTag: ae424bd7-5874-495f-b918-6315649b5356
+		summarizeBy: none
+		sourceColumn: Groupe_Sanguin
+
+		annotation SummarizationSetBy = Automatic
+
+	column Assurance_Santé
+		dataType: string
+		lineageTag: 56bca425-689b-43b3-aa3b-fb80e45f55e4
+		summarizeBy: none
+		sourceColumn: Assurance_Santé
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date_Première_Consultation
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 863c00a8-7d6c-4b5a-acf3-84b5020bd33a
+		summarizeBy: none
+		sourceColumn: Date_Première_Consultation
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Canal_Orientation
+		dataType: string
+		lineageTag: ce877544-f2a7-4404-a927-1b270e7713b1
+		summarizeBy: none
+		sourceColumn: Canal_Orientation
+
+		annotation SummarizationSetBy = Automatic
+
+	column Origine_Patient
+		dataType: string
+		lineageTag: e0a03d9d-e855-4696-8ff7-fab413053ed5
+		summarizeBy: none
+		sourceColumn: Origine_Patient
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segment_Patient
+		dataType: string
+		lineageTag: adac8694-c6c2-491c-b878-a952a644b7a8
+		summarizeBy: none
+		sourceColumn: Segment_Patient
+
+		annotation SummarizationSetBy = Automatic
+
+	column Antécédents_Médicaux
+		dataType: string
+		lineageTag: e5f8a32c-0b7b-4e80-ba8f-95a8ee6dcb1d
+		summarizeBy: none
+		sourceColumn: Antécédents_Médicaux
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date_Dernière_Visite
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: a4a49773-46eb-4016-abb1-8635cadb9dc1
+		summarizeBy: none
+		sourceColumn: Date_Dernière_Visite
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Récence_Jours
+		dataType: int64
+		formatString: 0
+		lineageTag: c5a577cf-6508-48ae-9ce3-e804ce950bd6
+		summarizeBy: sum
+		sourceColumn: Récence_Jours
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fréquence_Visites
+		dataType: int64
+		formatString: 0
+		lineageTag: 8cf9bd3d-b5eb-48cc-90e9-9a64f46a6e29
+		summarizeBy: sum
+		sourceColumn: Fréquence_Visites
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nombre_Consultations
+		dataType: int64
+		formatString: 0
+		lineageTag: 042debe5-c23f-4f67-8bb2-53c6eea3885e
+		summarizeBy: sum
+		sourceColumn: Nombre_Consultations
+
+		annotation SummarizationSetBy = Automatic
+
+	column Montant_Total_Facturé_USD
+		dataType: double
+		lineageTag: ccdc9496-c9ef-4fc6-9682-33e651be24ef
+		summarizeBy: sum
+		sourceColumn: Montant_Total_Facturé_USD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Dernière_Consultation
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 89cc42f8-7806-4ff4-a1ff-feb0c917faa3
+		summarizeBy: none
+		sourceColumn: Dernière_Consultation
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Facture_Moyenne_USD
+		dataType: double
+		lineageTag: 7b0cd7be-4f6a-46b2-bdcc-f4d35a3c5bd2
+		summarizeBy: sum
+		sourceColumn: Facture_Moyenne_USD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Segment_Suivi
+		dataType: string
+		lineageTag: c412de67-bf9d-4a46-88c1-59d62343a792
+		summarizeBy: none
+		sourceColumn: Segment_Suivi
+
+		annotation SummarizationSetBy = Automatic
+
+	column Score_Observance
+		dataType: int64
+		formatString: 0
+		lineageTag: 72d95908-0693-4463-9e72-ed088a811a24
+		summarizeBy: sum
+		sourceColumn: Score_Observance
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valeur_Vie_Patient_USD
+		dataType: double
+		lineageTag: a627e34b-12ee-4789-99de-36fa65eee96d
+		summarizeBy: sum
+		sourceColumn: Valeur_Vie_Patient_USD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Statut
+		dataType: string
+		lineageTag: 743fe1c1-b20b-452f-9141-e3256b07d58d
+		summarizeBy: none
+		sourceColumn: Statut
+
+		annotation SummarizationSetBy = Automatic
+
+	column Patient_Chronique
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e056aba7-f7f2-4781-a9ce-883e0db6352d
+		summarizeBy: none
+		sourceColumn: Patient_Chronique
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Patients = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\aagogue\Desktop\FORMATION CLAUDE\JOUIR 2\Claude pour Power BI\CongoSantePlus_Base_Donnees.xlsx"), null, true),
+				    Patients_Sheet = Source{[Item="Patients",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(Patients_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"ID_Patient", type text}, {"Nom", type text}, {"Prénom", type text}, {"Sexe", type text}, {"Date_Naissance", type date}, {"Âge", Int64.Type}, {"Tranche_Age", type text}, {"Téléphone", Int64.Type}, {"Email", type text}, {"Ville", type text}, {"Province", type text}, {"Commune", type text}, {"Quartier", type text}, {"Profession", type text}, {"Employeur", type text}, {"Secteur_Activité", type text}, {"Revenu_Mensuel_USD", Int64.Type}, {"Catégorie_Socioprofessionnelle", type text}, {"Groupe_Sanguin", type text}, {"Assurance_Santé", type text}, {"Date_Première_Consultation", type date}, {"Canal_Orientation", type text}, {"Origine_Patient", type text}, {"Segment_Patient", type text}, {"Antécédents_Médicaux", type text}, {"Date_Dernière_Visite", type date}, {"Récence_Jours", Int64.Type}, {"Fréquence_Visites", Int64.Type}, {"Nombre_Consultations", Int64.Type}, {"Montant_Total_Facturé_USD", type number}, {"Dernière_Consultation", type date}, {"Facture_Moyenne_USD", type number}, {"Segment_Suivi", type text}, {"Score_Observance", Int64.Type}, {"Valeur_Vie_Patient_USD", type number}, {"Statut", type text}, {"Patient_Chronique", type logical}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

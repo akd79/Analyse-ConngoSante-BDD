@@ -1,0 +1,164 @@
+table Évacuations_Sanitaires
+	lineageTag: 412c72dd-1906-43e4-b2f4-bd4e9c1a8595
+
+	/// Nombre total d'évacuations / références sanitaires enregistrées
+	measure 'Nombre Évacuations' = COUNTROWS('Évacuations_Sanitaires')
+		formatString: #,##0
+		displayFolder: Évacuations
+		lineageTag: a1cfd1c6-5fbd-4f52-939e-34e410e9c32b
+
+	/// Délai moyen entre le départ et l'arrivée effective, en jours
+	measure 'Délai Moyen Trajet Jours' = AVERAGE('Évacuations_Sanitaires'[Délai_Trajet_Jours])
+		formatString: #,##0.0
+		displayFolder: Évacuations
+		lineageTag: 27fa9b82-6452-406a-a84a-f4559bb340e2
+
+	/// Part des évacuations arrivées après la date prévue
+	measure 'Taux de Retard Évacuation %' = DIVIDE(CALCULATE([Nombre Évacuations], 'Évacuations_Sanitaires'[Retard] = TRUE()), [Nombre Évacuations])
+		formatString: 0.0%
+		displayFolder: Évacuations
+		lineageTag: e87e453e-0d7e-45dc-b81f-a9f3c01407d6
+
+	/// Coût total de transport pour les évacuations sanitaires
+	measure 'Coût Transport Total USD' = SUM('Évacuations_Sanitaires'[Coût_Transport_USD])
+		formatString: $#,##0
+		displayFolder: Évacuations
+		lineageTag: 2d1e94d0-01cc-45df-abfd-b5c853e8a5c8
+
+	/// Score de satisfaction moyen des patients évacués (sur 10)
+	measure 'Satisfaction Moyenne' = AVERAGE('Évacuations_Sanitaires'[Satisfaction_Patient])
+		formatString: #,##0.0
+		displayFolder: Évacuations
+		lineageTag: 99a3eff5-b23e-4743-a129-e899d23e3f91
+
+	column ID_Évacuation
+		dataType: string
+		lineageTag: 6ac425f6-fedc-47c8-b5fd-84d208d608f0
+		summarizeBy: none
+		sourceColumn: ID_Évacuation
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Consultation
+		dataType: string
+		lineageTag: 1e2d8ef1-03e2-466f-9dc8-d03cdb03a5b7
+		summarizeBy: none
+		sourceColumn: ID_Consultation
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mode_Évacuation
+		dataType: string
+		lineageTag: cd453b33-0eb5-4d97-aa71-639ae220938b
+		summarizeBy: none
+		sourceColumn: Mode_Évacuation
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ville_Destination
+		dataType: string
+		lineageTag: a28bfd3c-3eac-4ca8-a640-7172cf7d7cb0
+		summarizeBy: none
+		sourceColumn: Ville_Destination
+
+		annotation SummarizationSetBy = Automatic
+
+	column Service_Transport
+		dataType: string
+		lineageTag: 99cef7c1-8586-4998-ba4a-dcce4284e37d
+		summarizeBy: none
+		sourceColumn: Service_Transport
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date_Départ
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: e9612cd5-cbf3-439f-ab45-799edeead736
+		summarizeBy: none
+		sourceColumn: Date_Départ
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Date_Arrivée_Prévue
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: a6a25037-5616-468c-b5df-fa758b66d5bf
+		summarizeBy: none
+		sourceColumn: Date_Arrivée_Prévue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Date_Arrivée_Réelle
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 78edb63f-795a-49ce-a86a-a0c116ba98c0
+		summarizeBy: none
+		sourceColumn: Date_Arrivée_Réelle
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Délai_Trajet_Jours
+		dataType: int64
+		formatString: 0
+		lineageTag: 065cc7a5-b338-4e36-8af4-04e81e885b15
+		summarizeBy: sum
+		sourceColumn: Délai_Trajet_Jours
+
+		annotation SummarizationSetBy = Automatic
+
+	column Retard
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: b1b3b698-da4f-447f-9eb6-638cbbda2118
+		summarizeBy: none
+		sourceColumn: Retard
+
+		annotation SummarizationSetBy = Automatic
+
+	column Statut_Évacuation
+		dataType: string
+		lineageTag: da429f96-42d0-4f29-bf76-3267a5fe5fe7
+		summarizeBy: none
+		sourceColumn: Statut_Évacuation
+
+		annotation SummarizationSetBy = Automatic
+
+	column Coût_Transport_USD
+		dataType: double
+		lineageTag: b05d5d6f-462b-4ac7-b501-44087386510d
+		summarizeBy: sum
+		sourceColumn: Coût_Transport_USD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Satisfaction_Patient
+		dataType: int64
+		formatString: 0
+		lineageTag: 6634991e-e4cf-4fc4-bfac-6f55ca06fe7e
+		summarizeBy: sum
+		sourceColumn: Satisfaction_Patient
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Évacuations_Sanitaires = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\aagogue\Desktop\FORMATION CLAUDE\JOUIR 2\Claude pour Power BI\CongoSantePlus_Base_Donnees.xlsx"), null, true),
+				    Évacuations_Sanitaires_Sheet = Source{[Item="Évacuations_Sanitaires",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(Évacuations_Sanitaires_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"ID_Évacuation", type text}, {"ID_Consultation", type text}, {"Mode_Évacuation", type text}, {"Ville_Destination", type text}, {"Service_Transport", type text}, {"Date_Départ", type date}, {"Date_Arrivée_Prévue", type date}, {"Date_Arrivée_Réelle", type date}, {"Délai_Trajet_Jours", Int64.Type}, {"Retard", type logical}, {"Statut_Évacuation", type text}, {"Coût_Transport_USD", type number}, {"Satisfaction_Patient", Int64.Type}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

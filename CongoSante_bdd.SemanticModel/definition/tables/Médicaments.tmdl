@@ -1,0 +1,364 @@
+table Médicaments
+	lineageTag: 0b645b34-d4e4-48a0-80a9-f0efa4d1ff57
+
+	/// Nombre de médicaments distincts référencés au catalogue
+	measure 'Nombre de Médicaments Référencés' = COUNTROWS('Médicaments')
+		formatString: #,##0
+		displayFolder: Pharmacie
+		lineageTag: f115f604-2d6d-4d12-9206-dde1050a8818
+
+	/// Médicaments classés comme essentiels (liste OMS/nationale)
+	measure 'Nombre Médicaments Essentiels' = CALCULATE([Nombre de Médicaments Référencés], 'Médicaments'[Médicament_Essentiel] = TRUE())
+		formatString: #,##0
+		displayFolder: Pharmacie
+		lineageTag: a55d4eb4-56da-46f5-851e-613657122e5b
+
+	/// Médicaments retirés du marché ou en rupture définitive
+	measure 'Nombre Médicaments Retirés' = CALCULATE([Nombre de Médicaments Référencés], 'Médicaments'[Statut] = "Retiré du Marché")
+		formatString: #,##0
+		displayFolder: Pharmacie
+		lineageTag: c8debcc4-29b0-4e39-9ad0-9566dd393ec1
+
+	/// Marge moyenne appliquée sur le catalogue de médicaments
+	measure 'Marge Moyenne Catalogue %' = AVERAGE('Médicaments'[Marge_%])
+		formatString: 0.0%
+		displayFolder: Pharmacie
+		lineageTag: 4c29f639-1a39-48d2-88ce-0ea553ba9b3c
+
+	column ID_Médicament
+		dataType: string
+		lineageTag: 5b34c623-e4bd-40d7-a77e-a5eb33a7287c
+		summarizeBy: none
+		sourceColumn: ID_Médicament
+
+		annotation SummarizationSetBy = Automatic
+
+	column Code_CIP
+		dataType: string
+		lineageTag: 0132fc8e-fae6-4762-b745-a0d4f589c101
+		summarizeBy: none
+		sourceColumn: Code_CIP
+
+		annotation SummarizationSetBy = Automatic
+
+	column Code_Barre
+		dataType: int64
+		formatString: 0
+		lineageTag: c1cb1f92-1679-43dd-bc76-aa7952439d31
+		summarizeBy: sum
+		sourceColumn: Code_Barre
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nom_Médicament
+		dataType: string
+		lineageTag: 197bd6f4-c114-4c59-9c77-415ef6c34701
+		summarizeBy: none
+		sourceColumn: Nom_Médicament
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: 1e5617ec-8d05-4a20-8231-220f8f0333ee
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Fabricant
+		dataType: string
+		lineageTag: 0d93cd40-9779-4bb4-abdd-870779242752
+		summarizeBy: none
+		sourceColumn: ID_Fabricant
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fabricant
+		dataType: string
+		lineageTag: 9d6b658d-5388-4519-b06e-73601f311735
+		summarizeBy: none
+		sourceColumn: Fabricant
+
+		annotation SummarizationSetBy = Automatic
+
+	column Classe_Thérapeutique
+		dataType: string
+		lineageTag: f580a794-05d0-4bc2-8fbd-0932c43f0e16
+		summarizeBy: none
+		sourceColumn: Classe_Thérapeutique
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sous_Classe_Thérapeutique
+		dataType: string
+		lineageTag: e04be2eb-0f94-4f6b-b128-1e0948901262
+		summarizeBy: none
+		sourceColumn: Sous_Classe_Thérapeutique
+
+		annotation SummarizationSetBy = Automatic
+
+	column Lot_Fabrication
+		dataType: string
+		lineageTag: 6fe65bc8-1718-42d9-8681-edc725300b67
+		summarizeBy: none
+		sourceColumn: Lot_Fabrication
+
+		annotation SummarizationSetBy = Automatic
+
+	column Chaîne_Froide_Requise
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 8bd9feb4-1f87-49be-ac92-64f1a36432b9
+		summarizeBy: none
+		sourceColumn: Chaîne_Froide_Requise
+
+		annotation SummarizationSetBy = Automatic
+
+	column Public_Cible
+		dataType: string
+		lineageTag: ac851958-44c2-4879-8b75-50ee86df0ce1
+		summarizeBy: none
+		sourceColumn: Public_Cible
+
+		annotation SummarizationSetBy = Automatic
+
+	column Couleur_Apparence
+		dataType: string
+		lineageTag: c3782e01-4c74-412d-adaf-856856642e94
+		summarizeBy: none
+		sourceColumn: Couleur_Apparence
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dosage
+		dataType: string
+		lineageTag: cd5c64b3-3617-4650-89ff-a603db5bf632
+		summarizeBy: none
+		sourceColumn: Dosage
+
+		annotation SummarizationSetBy = Automatic
+
+	column Forme_Galénique
+		dataType: string
+		lineageTag: 5924e000-07ac-473f-92cb-2bf301fcbf7a
+		summarizeBy: none
+		sourceColumn: Forme_Galénique
+
+		annotation SummarizationSetBy = Automatic
+
+	column Voie_Administration
+		dataType: string
+		lineageTag: 9e84f1a2-2387-400e-b8e6-c8a754a803ad
+		summarizeBy: none
+		sourceColumn: Voie_Administration
+
+		annotation SummarizationSetBy = Automatic
+
+	column Principe_Actif
+		dataType: string
+		lineageTag: 81ed270c-a397-4297-aedb-02b1d1cdb108
+		summarizeBy: none
+		sourceColumn: Principe_Actif
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pays_Origine
+		dataType: string
+		lineageTag: c85f181f-fb07-44b7-87c0-6b51180ec830
+		summarizeBy: none
+		sourceColumn: Pays_Origine
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Fournisseur
+		dataType: string
+		lineageTag: d57d147c-43d6-46be-83ff-684dca3e7918
+		summarizeBy: none
+		sourceColumn: ID_Fournisseur
+
+		annotation SummarizationSetBy = Automatic
+
+	column Coût_Achat_USD
+		dataType: double
+		lineageTag: 44b4c0ca-99c6-4957-bbb8-bf05be506dfc
+		summarizeBy: sum
+		sourceColumn: Coût_Achat_USD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Prix_Vente_USD
+		dataType: double
+		lineageTag: 4840347b-f182-4a82-998b-689e04e5146e
+		summarizeBy: sum
+		sourceColumn: Prix_Vente_USD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TVA_Taux
+		dataType: double
+		lineageTag: 5b5c7bfd-1bf0-4235-9774-d02f7b1ebdb1
+		summarizeBy: sum
+		sourceColumn: TVA_Taux
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Marge
+		dataType: double
+		lineageTag: 933892e6-8780-4063-b2ed-e2a64d3c9f74
+		summarizeBy: sum
+		sourceColumn: Marge
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Marge_%
+		dataType: double
+		lineageTag: 54f76bf9-f84d-4683-9e90-9a4fb788481e
+		summarizeBy: sum
+		sourceColumn: Marge_%
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Poids_kg
+		dataType: double
+		lineageTag: ce733c4e-2ada-44af-83ee-cf543fcac17d
+		summarizeBy: sum
+		sourceColumn: Poids_kg
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Dimensions_cm
+		dataType: string
+		lineageTag: db612e39-d9a4-4ce5-b968-464c7600aef8
+		summarizeBy: none
+		sourceColumn: Dimensions_cm
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date_Ajout
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 6862a569-62c9-43c1-8ed9-9fb3c755c76b
+		summarizeBy: none
+		sourceColumn: Date_Ajout
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Date_Péremption
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 91da24cc-96c6-424f-8414-f42fc9709db7
+		summarizeBy: none
+		sourceColumn: Date_Péremption
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Statut
+		dataType: string
+		lineageTag: 1db88adb-3e35-4cf1-8b53-8baaf95b1af6
+		summarizeBy: none
+		sourceColumn: Statut
+
+		annotation SummarizationSetBy = Automatic
+
+	column Médicament_Essentiel
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 55f90b6b-050d-46fa-b4a4-6cf29885aa50
+		summarizeBy: none
+		sourceColumn: Médicament_Essentiel
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sous_Ordonnance
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5ca9174b-f33f-4683-97ad-1b027d5028c6
+		summarizeBy: none
+		sourceColumn: Sous_Ordonnance
+
+		annotation SummarizationSetBy = Automatic
+
+	column Popularité
+		dataType: int64
+		formatString: 0
+		lineageTag: 5e6fc0c3-48c6-4882-9083-226102829b76
+		summarizeBy: sum
+		sourceColumn: Popularité
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rotation_Stock
+		dataType: double
+		lineageTag: 35d86487-cabd-42fc-9458-806821371476
+		summarizeBy: sum
+		sourceColumn: Rotation_Stock
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Stock_Minimum
+		dataType: int64
+		formatString: 0
+		lineageTag: 1dc6fb5e-6139-4424-b508-726bdcff697a
+		summarizeBy: sum
+		sourceColumn: Stock_Minimum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Stock_Maximum
+		dataType: int64
+		formatString: 0
+		lineageTag: 00984ff9-c399-49b8-97bd-efad34573531
+		summarizeBy: sum
+		sourceColumn: Stock_Maximum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Stock_Actuel
+		dataType: int64
+		formatString: 0
+		lineageTag: b34d2898-e8bc-4cef-8ca7-b465d420d5ac
+		summarizeBy: sum
+		sourceColumn: Stock_Actuel
+
+		annotation SummarizationSetBy = Automatic
+
+	column Photo
+		dataType: string
+		lineageTag: 15d72416-06ad-44b2-b1e7-933a0294ec11
+		summarizeBy: none
+		sourceColumn: Photo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Médicaments = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\aagogue\Desktop\FORMATION CLAUDE\JOUIR 2\Claude pour Power BI\CongoSantePlus_Base_Donnees.xlsx"), null, true),
+				    Médicaments_Sheet = Source{[Item="Médicaments",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(Médicaments_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"ID_Médicament", type text}, {"Code_CIP", type text}, {"Code_Barre", Int64.Type}, {"Nom_Médicament", type text}, {"Description", type text}, {"ID_Fabricant", type text}, {"Fabricant", type text}, {"Classe_Thérapeutique", type text}, {"Sous_Classe_Thérapeutique", type text}, {"Lot_Fabrication", type text}, {"Chaîne_Froide_Requise", type logical}, {"Public_Cible", type text}, {"Couleur_Apparence", type text}, {"Dosage", type text}, {"Forme_Galénique", type text}, {"Voie_Administration", type text}, {"Principe_Actif", type text}, {"Pays_Origine", type text}, {"ID_Fournisseur", type text}, {"Coût_Achat_USD", type number}, {"Prix_Vente_USD", type number}, {"TVA_Taux", type number}, {"Marge", type number}, {"Marge_%", type number}, {"Poids_kg", type number}, {"Dimensions_cm", type text}, {"Date_Ajout", type date}, {"Date_Péremption", type date}, {"Statut", type text}, {"Médicament_Essentiel", type logical}, {"Sous_Ordonnance", type logical}, {"Popularité", Int64.Type}, {"Rotation_Stock", type number}, {"Stock_Minimum", Int64.Type}, {"Stock_Maximum", Int64.Type}, {"Stock_Actuel", Int64.Type}, {"Photo", type text}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

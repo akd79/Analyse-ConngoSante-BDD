@@ -1,0 +1,34 @@
+/// Paramètres généraux de l'organisation CongoSantePlus (référence interne, non utilisée dans les visuels)
+table Paramètres
+	isHidden
+	lineageTag: 691599a7-0945-442c-a10d-b390a1c33bcc
+
+	column Paramètre
+		dataType: string
+		lineageTag: 1a1f93db-2f4a-4e26-9d79-2bd72a21d1dc
+		summarizeBy: none
+		sourceColumn: Paramètre
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valeur
+		dataType: string
+		lineageTag: 61529a6e-ce79-41fc-a109-333e95963564
+		summarizeBy: none
+		sourceColumn: Valeur
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Paramètres = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\aagogue\Desktop\FORMATION CLAUDE\JOUIR 2\Claude pour Power BI\CongoSantePlus_Base_Donnees.xlsx"), null, true),
+				    Paramètres_Sheet = Source{[Item="Paramètres",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(Paramètres_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"Paramètre", type text}, {"Valeur", type text}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

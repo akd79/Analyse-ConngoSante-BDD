@@ -1,0 +1,224 @@
+table Campagnes_Sensibilisation
+	lineageTag: a575c4fc-f98c-45d2-941c-3644b784cb31
+
+	/// Nombre total de campagnes de sensibilisation menées
+	measure 'Nombre de Campagnes' = COUNTROWS('Campagnes_Sensibilisation')
+		formatString: #,##0
+		displayFolder: Campagnes
+		lineageTag: 363437fd-2f7a-4d17-b80a-d84c7c74a04d
+
+	/// Budget total investi dans les campagnes de sensibilisation
+	measure 'Budget Total Campagnes USD' = SUM('Campagnes_Sensibilisation'[Budget_USD])
+		formatString: $#,##0
+		displayFolder: Campagnes
+		lineageTag: 60bc9bdb-9004-4cdd-b0c6-003abc2d469d
+
+	/// Nombre cumulé de personnes touchées par les campagnes
+	measure 'Personnes Touchées Total' = SUM('Campagnes_Sensibilisation'[Personnes_Touchées])
+		formatString: #,##0
+		displayFolder: Campagnes
+		lineageTag: 378f7db3-f344-4dc0-810a-ff6ad9bce2fa
+
+	/// Nouveaux patients enrôlés grâce aux campagnes de sensibilisation
+	measure 'Nouveaux Patients Enrôlés Total' = SUM('Campagnes_Sensibilisation'[Nouveaux_Patients_Enrôlés])
+		formatString: #,##0
+		displayFolder: Campagnes
+		lineageTag: 7e22f379-7005-49ae-82f0-73f8e19443e5
+
+	/// Recettes générées grâce aux campagnes (nouveaux patients convertis)
+	measure 'Recettes Générées Campagnes USD' = SUM('Campagnes_Sensibilisation'[Recettes_Générées_USD])
+		formatString: $#,##0
+		displayFolder: Campagnes
+		lineageTag: 1a65d8d6-9e2b-44fe-9a86-80c276145cef
+
+	/// Retour sur investissement global des campagnes (recettes générées vs budget investi)
+	measure 'ROI Global Campagnes %' = DIVIDE([Recettes Générées Campagnes USD] - [Budget Total Campagnes USD], [Budget Total Campagnes USD])
+		formatString: 0.0%
+		displayFolder: Campagnes
+		lineageTag: de3833f2-ba0e-4fda-8c18-43c86162378f
+
+	/// Taux d'adhésion moyen constaté sur les campagnes (participants convertis en patients suivis)
+	measure 'Taux Adhésion Moyen %' = AVERAGE('Campagnes_Sensibilisation'[Taux_Adhésion_%])
+		formatString: 0.0%
+		displayFolder: Campagnes
+		lineageTag: 5c21dd4e-3509-411c-be78-45de3cfdbe4d
+
+	column ID_Campagne
+		dataType: string
+		lineageTag: 06a854c7-9b24-4fd3-b998-1bca41768bee
+		summarizeBy: none
+		sourceColumn: ID_Campagne
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nom_Campagne
+		dataType: string
+		lineageTag: 430efca7-debb-43e9-951d-b23a29e5fe3b
+		summarizeBy: none
+		sourceColumn: Nom_Campagne
+
+		annotation SummarizationSetBy = Automatic
+
+	column Canal
+		dataType: string
+		lineageTag: 61ad33eb-8bbc-4734-8c8d-2243181cb1cf
+		summarizeBy: none
+		sourceColumn: Canal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Objectif
+		dataType: string
+		lineageTag: baeb8343-ee21-4539-9d0f-ecd587ef86f1
+		summarizeBy: none
+		sourceColumn: Objectif
+
+		annotation SummarizationSetBy = Automatic
+
+	column Public_Cible
+		dataType: string
+		lineageTag: e003af2f-e44c-4036-b579-d3db1b8f8900
+		summarizeBy: none
+		sourceColumn: Public_Cible
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date_Début
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 9b215a84-2d0a-438a-a484-9454656b3ea6
+		summarizeBy: none
+		sourceColumn: Date_Début
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Date_Fin
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: cb47c353-2b57-459d-9344-41e3b4efc6fe
+		summarizeBy: none
+		sourceColumn: Date_Fin
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Année
+		dataType: int64
+		formatString: 0
+		lineageTag: 98434820-8f02-4345-a113-cca718f3b96f
+		summarizeBy: sum
+		sourceColumn: Année
+
+		annotation SummarizationSetBy = Automatic
+
+	column Budget_USD
+		dataType: double
+		lineageTag: f784f361-9c90-4579-871b-812753a70779
+		summarizeBy: sum
+		sourceColumn: Budget_USD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Personnes_Touchées
+		dataType: int64
+		formatString: 0
+		lineageTag: c0c3a300-b285-45b9-ab3b-0f90ce350850
+		summarizeBy: sum
+		sourceColumn: Personnes_Touchées
+
+		annotation SummarizationSetBy = Automatic
+
+	column Personnes_Dépistées_Vaccinées
+		dataType: int64
+		formatString: 0
+		lineageTag: 892616d0-f3bc-4ba7-b307-3896fb6fb3db
+		summarizeBy: sum
+		sourceColumn: Personnes_Dépistées_Vaccinées
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nouveaux_Patients_Enrôlés
+		dataType: int64
+		formatString: 0
+		lineageTag: eb3597f0-4c4d-42d8-96f5-4212aa419901
+		summarizeBy: sum
+		sourceColumn: Nouveaux_Patients_Enrôlés
+
+		annotation SummarizationSetBy = Automatic
+
+	column Taux_Participation_%
+		dataType: double
+		lineageTag: b3469bd2-7de2-4537-98c0-297d09e34695
+		summarizeBy: sum
+		sourceColumn: Taux_Participation_%
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Taux_Adhésion_%
+		dataType: double
+		lineageTag: af71c3a7-607e-4eb1-b6dd-665a06465893
+		summarizeBy: sum
+		sourceColumn: Taux_Adhésion_%
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Recettes_Générées_USD
+		dataType: double
+		lineageTag: 4d9cf4ac-4f63-4b22-b587-81e9b896d2b6
+		summarizeBy: sum
+		sourceColumn: Recettes_Générées_USD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ROI
+		dataType: double
+		lineageTag: 16921848-9519-4bb5-950b-3b06e43cb94c
+		summarizeBy: sum
+		sourceColumn: ROI
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Coût_Efficacité
+		dataType: double
+		lineageTag: fcbb1127-1e04-4983-9c15-938b582abc09
+		summarizeBy: sum
+		sourceColumn: Coût_Efficacité
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Statut
+		dataType: string
+		lineageTag: 21dbf528-148f-4ced-9fa9-c09414b93b93
+		summarizeBy: none
+		sourceColumn: Statut
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Campagnes_Sensibilisation = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\aagogue\Desktop\FORMATION CLAUDE\JOUIR 2\Claude pour Power BI\CongoSantePlus_Base_Donnees.xlsx"), null, true),
+				    Campagnes_Sensibilisation_Sheet = Source{[Item="Campagnes_Sensibilisation",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(Campagnes_Sensibilisation_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"ID_Campagne", type text}, {"Nom_Campagne", type text}, {"Canal", type text}, {"Objectif", type text}, {"Public_Cible", type text}, {"Date_Début", type date}, {"Date_Fin", type date}, {"Année", Int64.Type}, {"Budget_USD", type number}, {"Personnes_Touchées", Int64.Type}, {"Personnes_Dépistées_Vaccinées", Int64.Type}, {"Nouveaux_Patients_Enrôlés", Int64.Type}, {"Taux_Participation_%", type number}, {"Taux_Adhésion_%", type number}, {"Recettes_Générées_USD", type number}, {"ROI", type number}, {"Coût_Efficacité", type number}, {"Statut", type text}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

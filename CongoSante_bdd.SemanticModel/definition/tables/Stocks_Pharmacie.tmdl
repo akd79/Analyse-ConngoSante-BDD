@@ -1,0 +1,162 @@
+table Stocks_Pharmacie
+	lineageTag: 285e4fd5-06a2-4030-98e1-6aadca847378
+
+	/// Valeur monétaire totale du stock actuellement détenu dans les pharmacies du réseau
+	measure 'Valeur Stock Totale USD' = SUM('Stocks_Pharmacie'[Valeur_Stock_USD])
+		formatString: $#,##0
+		displayFolder: Pharmacie
+		lineageTag: 538f896c-2321-44c3-94df-1cb7dc63a72c
+
+	/// Nombre de lignes de stock (médicament x structure) actuellement en rupture
+	measure 'Nombre Lignes en Rupture' = CALCULATE(COUNTROWS('Stocks_Pharmacie'), 'Stocks_Pharmacie'[Statut_Stock] = "Rupture")
+		formatString: #,##0
+		displayFolder: Pharmacie
+		lineageTag: 346eebd4-f276-45b0-8464-3bb8aa224b4d
+
+	/// Part des lignes de stock en rupture sur l'ensemble des références suivies
+	measure 'Taux de Rupture %' = DIVIDE([Nombre Lignes en Rupture], COUNTROWS('Stocks_Pharmacie'))
+		formatString: 0.0%
+		displayFolder: Pharmacie
+		lineageTag: 7b965b7f-fa91-406b-827f-e6ec270165a3
+
+	/// Nombre de lignes de stock sous le seuil minimum sans être en rupture totale
+	measure 'Nombre Lignes Stock Faible' = CALCULATE(COUNTROWS('Stocks_Pharmacie'), 'Stocks_Pharmacie'[Statut_Stock] = "Faible")
+		formatString: #,##0
+		displayFolder: Pharmacie
+		lineageTag: adfcbfba-4fa5-4c9c-80a8-d03a3ec0aab2
+
+	/// Quantité totale de médicaments délivrés aux patients
+	measure 'Total Délivré' = SUM('Stocks_Pharmacie'[Total_Délivré])
+		formatString: #,##0
+		displayFolder: Pharmacie
+		lineageTag: 5707bd65-75e6-497f-bca3-50888687c4f8
+
+	column ID_Stock
+		dataType: string
+		lineageTag: daa88512-1505-4a9d-b05e-285857dbb9b5
+		summarizeBy: none
+		sourceColumn: ID_Stock
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Médicament
+		dataType: string
+		lineageTag: 29b6c1ab-6a3f-417f-a9a1-1ff27638ca67
+		summarizeBy: none
+		sourceColumn: ID_Médicament
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Structure
+		dataType: string
+		lineageTag: 1d9791e5-b879-455d-918a-e5a6dfd061db
+		summarizeBy: none
+		sourceColumn: ID_Structure
+
+		annotation SummarizationSetBy = Automatic
+
+	column Stock_Initial
+		dataType: int64
+		formatString: 0
+		lineageTag: eca232a0-5502-44c1-a3af-6e1cd42cfadf
+		summarizeBy: sum
+		sourceColumn: Stock_Initial
+
+		annotation SummarizationSetBy = Automatic
+
+	column Total_Délivré
+		dataType: int64
+		formatString: 0
+		lineageTag: 1ee0d234-d7a8-4798-9196-ba7f79222fee
+		summarizeBy: sum
+		sourceColumn: Total_Délivré
+
+		annotation SummarizationSetBy = Automatic
+
+	column Total_Acheté
+		dataType: int64
+		formatString: 0
+		lineageTag: 959e07b4-d52a-468d-98a9-fdd4c60db82b
+		summarizeBy: sum
+		sourceColumn: Total_Acheté
+
+		annotation SummarizationSetBy = Automatic
+
+	column Total_Retourné
+		dataType: int64
+		formatString: 0
+		lineageTag: f59cfa5a-5c69-4b47-998c-897f776e3f4a
+		summarizeBy: sum
+		sourceColumn: Total_Retourné
+
+		annotation SummarizationSetBy = Automatic
+
+	column Stock_Actuel
+		dataType: int64
+		formatString: 0
+		lineageTag: c0804a50-fe16-410d-a1b0-8f57a5137360
+		summarizeBy: sum
+		sourceColumn: Stock_Actuel
+
+		annotation SummarizationSetBy = Automatic
+
+	column Stock_Minimum
+		dataType: int64
+		formatString: 0
+		lineageTag: af9e3e0c-d6b4-4ddb-b8ee-5bea265f5231
+		summarizeBy: sum
+		sourceColumn: Stock_Minimum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Stock_Maximum
+		dataType: int64
+		formatString: 0
+		lineageTag: 46ee4898-a377-4831-92fe-f940f1af04ca
+		summarizeBy: sum
+		sourceColumn: Stock_Maximum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valeur_Stock_USD
+		dataType: double
+		lineageTag: c0600760-7641-4a04-b2e7-7df2793bf262
+		summarizeBy: sum
+		sourceColumn: Valeur_Stock_USD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Statut_Stock
+		dataType: string
+		lineageTag: db9ca51e-7f00-4112-a77c-ec696ea490ad
+		summarizeBy: none
+		sourceColumn: Statut_Stock
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date_Dernière_MàJ
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 6971f360-c929-40a4-b0bd-190eadd062e2
+		summarizeBy: none
+		sourceColumn: Date_Dernière_MàJ
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Stocks_Pharmacie = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\aagogue\Desktop\FORMATION CLAUDE\JOUIR 2\Claude pour Power BI\CongoSantePlus_Base_Donnees.xlsx"), null, true),
+				    Stocks_Pharmacie_Sheet = Source{[Item="Stocks_Pharmacie",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(Stocks_Pharmacie_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"ID_Stock", type text}, {"ID_Médicament", type text}, {"ID_Structure", type text}, {"Stock_Initial", Int64.Type}, {"Total_Délivré", Int64.Type}, {"Total_Acheté", Int64.Type}, {"Total_Retourné", Int64.Type}, {"Stock_Actuel", Int64.Type}, {"Stock_Minimum", Int64.Type}, {"Stock_Maximum", Int64.Type}, {"Valeur_Stock_USD", type number}, {"Statut_Stock", type text}, {"Date_Dernière_MàJ", type date}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

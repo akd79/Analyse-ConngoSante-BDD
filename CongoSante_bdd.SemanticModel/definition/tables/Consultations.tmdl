@@ -1,0 +1,383 @@
+table Consultations
+	lineageTag: dfea604b-99b6-43e4-a69d-8db514043c86
+
+	/// Nombre total de consultations enregistrées dans la période sélectionnée
+	measure 'Nombre de Consultations' = COUNTROWS('Consultations')
+		formatString: #,##0
+		displayFolder: Activité Clinique
+		lineageTag: 4bcd920b-ac6d-4772-81d2-49c18532d34e
+
+	/// Consultations dont le statut est Annulée
+	measure 'Nombre Consultations Annulées' = CALCULATE([Nombre de Consultations], 'Consultations'[Statut_Consultation] = "Annulée")
+		formatString: #,##0
+		displayFolder: Activité Clinique
+		lineageTag: 816e1d6c-4489-48e9-b323-a186a04f332b
+
+	/// Part des consultations annulées sur le total programmé
+	measure 'Taux Annulation %' = DIVIDE([Nombre Consultations Annulées], [Nombre de Consultations])
+		formatString: 0.0%
+		displayFolder: Activité Clinique
+		lineageTag: b5a6a45e-506f-407d-9158-cfece8d0f200
+
+	/// Nombre total d'actes médicaux réalisés
+	measure 'Nombre Actes' = SUM('Consultations'[Nb_Actes])
+		formatString: #,##0
+		displayFolder: Activité Clinique
+		lineageTag: 6292aa44-de66-4f83-9c0f-81cd5748874d
+
+	/// Chiffre d'affaires réellement encaissé (net des impayés et prises en charge)
+	measure 'Recettes Totales USD' = SUM('Consultations'[Recette_Réalisée])
+		formatString: $#,##0
+		displayFolder: Finance
+		lineageTag: fa1f793b-6903-4be7-9619-3f0597972df4
+
+	/// Total facturé aux patients et programmes, TTC
+	measure 'Montant Facturé USD' = SUM('Consultations'[Montant_Facturé_TTC])
+		formatString: $#,##0
+		displayFolder: Finance
+		lineageTag: 35305078-8ce6-4291-ad1c-9126e3cb780d
+
+	/// Coût total supporté (médicaments, actes) pour délivrer les consultations
+	measure 'Coût Total USD' = SUM('Consultations'[Coût_Total])
+		formatString: $#,##0
+		displayFolder: Finance
+		lineageTag: 24d10efe-c487-461d-b1c0-59c9e821ec43
+
+	/// Excédent (marge brute) réellement réalisé après recouvrement
+	measure 'Excédent Total USD' = SUM('Consultations'[Excédent_Réalisé])
+		formatString: $#,##0
+		displayFolder: Finance
+		lineageTag: e6343a98-7581-4837-89b8-b0857b984157
+
+	/// Marge nette en pourcentage des recettes réalisées
+	measure 'Marge Nette %' = DIVIDE([Excédent Total USD], [Recettes Totales USD])
+		formatString: 0.0%
+		displayFolder: Finance
+		lineageTag: bc99b3e2-0004-425f-ae82-9449a369df20
+
+	/// Ticket moyen par consultation (montant facturé / nombre de consultations)
+	measure 'Facture Moyenne USD' = DIVIDE([Montant Facturé USD], [Nombre de Consultations])
+		formatString: $#,##0.00
+		displayFolder: Finance
+		lineageTag: 14474277-ac20-4d01-8fed-6817f6c3ae15
+
+	/// Montant total pris en charge par les programmes de gratuité et assurances
+	measure 'Prise en Charge Totale USD' = SUM('Consultations'[Prise_En_Charge_Totale])
+		formatString: $#,##0
+		displayFolder: Finance
+		lineageTag: c2bbcb3d-c745-4d4c-b86f-ef69f94fff8a
+
+	/// Recettes réalisées sur la même période de l'année précédente
+	measure 'Recettes Totales USD PY' = CALCULATE([Recettes Totales USD], SAMEPERIODLASTYEAR('Calendrier'[Date]))
+		formatString: $#,##0
+		displayFolder: Finance\Comparaisons
+		lineageTag: 54a41736-161b-428f-9163-f0780a248fe1
+
+	/// Évolution des recettes par rapport à l'année précédente, à période comparable
+	measure 'Évolution Recettes %' =
+			VAR _py = [Recettes Totales USD PY]
+			RETURN DIVIDE([Recettes Totales USD] - _py, _py)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Finance\Comparaisons
+		lineageTag: 591cbc77-acaa-4ba8-9b17-1bd0d3594b7e
+
+	column ID_Consultation
+		dataType: string
+		lineageTag: 1fa37a3e-1298-499a-9bbc-92d7f38ef530
+		summarizeBy: none
+		sourceColumn: ID_Consultation
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date_Consultation
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: f96540f5-41eb-4d22-b564-54517c4d6b37
+		summarizeBy: none
+		sourceColumn: Date_Consultation
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Heure_Consultation
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 2ba02481-0982-4923-9cca-0af54e03393d
+		summarizeBy: none
+		sourceColumn: Heure_Consultation
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column ID_Patient
+		dataType: string
+		lineageTag: d1bfe469-c8f4-4551-9d0c-ab50b8a3700c
+		summarizeBy: none
+		sourceColumn: ID_Patient
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Personnel_Soignant
+		dataType: string
+		lineageTag: 21cd5266-72b1-4d70-bf9a-8a117af99843
+		summarizeBy: none
+		sourceColumn: ID_Personnel_Soignant
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Structure
+		dataType: string
+		lineageTag: bb7b1d86-143e-43cc-b87a-d4115a3e4bf3
+		summarizeBy: none
+		sourceColumn: ID_Structure
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type_Consultation
+		dataType: string
+		lineageTag: 5d8c9947-08a0-4080-9a7e-43f05c8a9348
+		summarizeBy: none
+		sourceColumn: Type_Consultation
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mode_Paiement
+		dataType: string
+		lineageTag: 27328adf-896a-445d-84b1-309da67c4ca8
+		summarizeBy: none
+		sourceColumn: Mode_Paiement
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Programme
+		dataType: string
+		lineageTag: 389b0203-78fe-49a5-85bc-2b69e5194bd1
+		summarizeBy: none
+		sourceColumn: ID_Programme
+
+		annotation SummarizationSetBy = Automatic
+
+	column Statut_Consultation
+		dataType: string
+		lineageTag: d36a6156-ccb8-46dc-9921-80dca983dc7b
+		summarizeBy: none
+		sourceColumn: Statut_Consultation
+
+		annotation SummarizationSetBy = Automatic
+
+	column Diagnostic_Principal
+		dataType: string
+		lineageTag: 34d83d5e-58ec-49d1-b005-f5c81af198cb
+		summarizeBy: none
+		sourceColumn: Diagnostic_Principal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nb_Actes
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f12cfd85-7446-4685-a45f-6ca383055749
+		summarizeBy: sum
+		sourceColumn: Nb_Actes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Montant_Brut
+		dataType: double
+		lineageTag: a5661f2b-ef0a-459b-ba26-b3264e09a0b7
+		summarizeBy: sum
+		sourceColumn: Montant_Brut
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Montant_Facturé_TTC
+		dataType: double
+		isHidden
+		lineageTag: 47598b68-c346-421e-9a5b-15c38b297f41
+		summarizeBy: sum
+		sourceColumn: Montant_Facturé_TTC
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Montant_HT
+		dataType: double
+		lineageTag: 4c55e46f-fbb9-49ca-81e0-a3828afb9f32
+		summarizeBy: sum
+		sourceColumn: Montant_HT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TVA_Totale
+		dataType: double
+		lineageTag: 7c9dbcda-db2e-4d6d-986f-9bdd032dbcbd
+		summarizeBy: sum
+		sourceColumn: TVA_Totale
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Coût_Total
+		dataType: double
+		isHidden
+		lineageTag: a9e18295-1d6d-4863-8018-6e3c488e5805
+		summarizeBy: sum
+		sourceColumn: Coût_Total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Excédent
+		dataType: double
+		lineageTag: 81aff1fd-7152-43d1-a2e8-ebe0ecc7ead6
+		summarizeBy: sum
+		sourceColumn: Excédent
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Prise_En_Charge_Totale
+		dataType: double
+		isHidden
+		lineageTag: dd1936df-8f8d-4de8-9903-c3cc2280ecd4
+		summarizeBy: sum
+		sourceColumn: Prise_En_Charge_Totale
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Marge_%
+		dataType: double
+		lineageTag: 8191aa96-3b7a-4fc6-91bf-4e64e1057b28
+		summarizeBy: sum
+		sourceColumn: Marge_%
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Excédent_Réalisé
+		dataType: double
+		isHidden
+		lineageTag: 8f11cf58-bf4e-4381-a513-27e2746ed182
+		summarizeBy: sum
+		sourceColumn: Excédent_Réalisé
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Recette_Réalisée
+		dataType: double
+		isHidden
+		lineageTag: a4d2ee19-a968-4651-8cb5-9b1e5494dcb7
+		summarizeBy: sum
+		sourceColumn: Recette_Réalisée
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Année
+		dataType: int64
+		formatString: 0
+		lineageTag: 61301bd1-493c-4391-86f7-74631bfbdddc
+		summarizeBy: sum
+		sourceColumn: Année
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		dataType: int64
+		formatString: 0
+		lineageTag: 47ff0873-b113-4308-b242-5e148d95ac07
+		summarizeBy: sum
+		sourceColumn: Trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mois
+		dataType: int64
+		formatString: 0
+		lineageTag: 0f795939-dbc5-464b-94cc-d4867a9cfe67
+		summarizeBy: sum
+		sourceColumn: Mois
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nom_Mois
+		dataType: string
+		lineageTag: ac86ccf6-1a39-40d3-aaac-f1929cd5ebe7
+		summarizeBy: none
+		sourceColumn: Nom_Mois
+
+		annotation SummarizationSetBy = Automatic
+
+	column Semaine
+		dataType: int64
+		formatString: 0
+		lineageTag: 453ea930-c58e-4cd2-b46b-a99f0e23e3a8
+		summarizeBy: sum
+		sourceColumn: Semaine
+
+		annotation SummarizationSetBy = Automatic
+
+	column Jour
+		dataType: int64
+		formatString: 0
+		lineageTag: c2f4ed17-ae42-4b36-8a36-cb6116763b9f
+		summarizeBy: sum
+		sourceColumn: Jour
+
+		annotation SummarizationSetBy = Automatic
+
+	column Jour_Semaine
+		dataType: string
+		lineageTag: baea1450-7469-46ab-866b-d528008509fc
+		summarizeBy: none
+		sourceColumn: Jour_Semaine
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week_End
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 766e7b63-1419-448f-9a8a-b2d5a0ebbf90
+		summarizeBy: none
+		sourceColumn: Week_End
+
+		annotation SummarizationSetBy = Automatic
+
+	column Période_Journée
+		dataType: string
+		lineageTag: bb500085-d078-4366-b2cd-d6c977ef275a
+		summarizeBy: none
+		sourceColumn: Période_Journée
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Consultations = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\aagogue\Desktop\FORMATION CLAUDE\JOUIR 2\Claude pour Power BI\CongoSantePlus_Base_Donnees.xlsx"), null, true),
+				    Consultations_Sheet = Source{[Item="Consultations",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(Consultations_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"ID_Consultation", type text}, {"Date_Consultation", type date}, {"Heure_Consultation", type time}, {"ID_Patient", type text}, {"ID_Personnel_Soignant", type text}, {"ID_Structure", type text}, {"Type_Consultation", type text}, {"Mode_Paiement", type text}, {"ID_Programme", type text}, {"Statut_Consultation", type text}, {"Diagnostic_Principal", type text}, {"Nb_Actes", Int64.Type}, {"Montant_Brut", type number}, {"Montant_Facturé_TTC", type number}, {"Montant_HT", type number}, {"TVA_Totale", type number}, {"Coût_Total", type number}, {"Excédent", type number}, {"Prise_En_Charge_Totale", type number}, {"Marge_%", type number}, {"Excédent_Réalisé", type number}, {"Recette_Réalisée", type number}, {"Année", Int64.Type}, {"Trimestre", Int64.Type}, {"Mois", Int64.Type}, {"Nom_Mois", type text}, {"Semaine", Int64.Type}, {"Jour", Int64.Type}, {"Jour_Semaine", type text}, {"Week_End", type logical}, {"Période_Journée", type text}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

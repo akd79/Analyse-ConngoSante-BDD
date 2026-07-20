@@ -1,0 +1,58 @@
+/// Documentation des relations attendues entre tables du modèle (référence interne, non utilisée dans les visuels)
+table Relations
+	isHidden
+	lineageTag: db9cf11c-8a29-4f7f-ba68-c6213ccd8e9c
+
+	column Table_Source
+		dataType: string
+		lineageTag: e0a50d27-9e15-43e7-9912-e8dcb896a926
+		summarizeBy: none
+		sourceColumn: Table_Source
+
+		annotation SummarizationSetBy = Automatic
+
+	column Colonne_Source
+		dataType: string
+		lineageTag: 15a62937-bf2b-4ae1-9b9f-a8a1b00363ff
+		summarizeBy: none
+		sourceColumn: Colonne_Source
+
+		annotation SummarizationSetBy = Automatic
+
+	column Table_Cible
+		dataType: string
+		lineageTag: eb3b9a98-d69d-4ea8-a2ab-ee3f75aa5e19
+		summarizeBy: none
+		sourceColumn: Table_Cible
+
+		annotation SummarizationSetBy = Automatic
+
+	column Colonne_Cible
+		dataType: string
+		lineageTag: 83b6732e-245c-406a-90e1-c2ec2aafab9a
+		summarizeBy: none
+		sourceColumn: Colonne_Cible
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cardinalité
+		dataType: string
+		lineageTag: a8aa0134-9493-49cf-8da3-255077bd8f0a
+		summarizeBy: none
+		sourceColumn: Cardinalité
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Relations = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\aagogue\Desktop\FORMATION CLAUDE\JOUIR 2\Claude pour Power BI\CongoSantePlus_Base_Donnees.xlsx"), null, true),
+				    Relations_Sheet = Source{[Item="Relations",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(Relations_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"Table_Source", type text}, {"Colonne_Source", type text}, {"Table_Cible", type text}, {"Colonne_Cible", type text}, {"Cardinalité", type text}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

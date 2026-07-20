@@ -1,0 +1,151 @@
+table Personnel_Médical
+	lineageTag: 6ca4d0bb-7e7a-4a29-95bc-7d951f97afa2
+
+	/// Effectif total du personnel du réseau
+	measure 'Effectif Total' = COUNTROWS('Personnel_Médical')
+		formatString: #,##0
+		displayFolder: RH
+		lineageTag: 275a8e5b-8721-4f20-82e4-a53db56510f1
+
+	/// Personnel actuellement en poste
+	measure 'Effectif Actif' = CALCULATE([Effectif Total], 'Personnel_Médical'[Statut] = "Actif")
+		formatString: #,##0
+		displayFolder: RH
+		lineageTag: 37aa4b93-a1c3-4570-b4e9-4f5049cd32d0
+
+	/// Masse salariale mensuelle de base, tout le personnel confondu
+	measure 'Masse Salariale Mensuelle USD' = SUM('Personnel_Médical'[Salaire_Base_USD])
+		formatString: $#,##0
+		displayFolder: RH
+		lineageTag: 8d3a4420-11eb-4c1c-8d0a-925d265f9846
+
+	column ID_Personnel
+		dataType: string
+		lineageTag: 51f05483-1adb-4503-9eb3-ba7c06ae91ac
+		summarizeBy: none
+		sourceColumn: ID_Personnel
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nom
+		dataType: string
+		lineageTag: 30df2a19-1da7-41f9-81d1-b2a55f1edafa
+		summarizeBy: none
+		sourceColumn: Nom
+
+		annotation SummarizationSetBy = Automatic
+
+	column Prénom
+		dataType: string
+		lineageTag: bca6ca4f-3cd5-4d49-95a6-5f8a4c2b4989
+		summarizeBy: none
+		sourceColumn: Prénom
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sexe
+		dataType: string
+		lineageTag: de9a833f-938b-45d0-b283-647d16163002
+		summarizeBy: none
+		sourceColumn: Sexe
+
+		annotation SummarizationSetBy = Automatic
+
+	column Poste
+		dataType: string
+		lineageTag: e54905c7-b4ca-4d2d-9a04-91cab92b2c9b
+		summarizeBy: none
+		sourceColumn: Poste
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Structure
+		dataType: string
+		lineageTag: e99c1b66-86da-4a99-b748-4f9bc3e29c9b
+		summarizeBy: none
+		sourceColumn: ID_Structure
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ville_Affectation
+		dataType: string
+		lineageTag: 1fed438e-d2bb-497c-b55c-48d034e5095b
+		summarizeBy: none
+		sourceColumn: Ville_Affectation
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date_Embauche
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: a5a7eb42-493a-4bf6-b652-f9c79772c0a1
+		summarizeBy: none
+		sourceColumn: Date_Embauche
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Salaire_Base_USD
+		dataType: int64
+		formatString: 0
+		lineageTag: 909d1de7-bef2-45d0-b861-a195b0029218
+		summarizeBy: sum
+		sourceColumn: Salaire_Base_USD
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type_Contrat
+		dataType: string
+		lineageTag: e6b322d4-b165-4860-ae18-f4e1d86d1f14
+		summarizeBy: none
+		sourceColumn: Type_Contrat
+
+		annotation SummarizationSetBy = Automatic
+
+	column Statut
+		dataType: string
+		lineageTag: 3d803198-033d-48c3-829c-0a08c213da17
+		summarizeBy: none
+		sourceColumn: Statut
+
+		annotation SummarizationSetBy = Automatic
+
+	column Email_Professionnel
+		dataType: string
+		lineageTag: b638e810-ec90-4a6d-bcda-4a3a25c38ac0
+		summarizeBy: none
+		sourceColumn: Email_Professionnel
+
+		annotation SummarizationSetBy = Automatic
+
+	column Téléphone
+		dataType: int64
+		formatString: 0
+		lineageTag: ea53bf6f-7c10-46b2-bd30-ec4970f290ca
+		summarizeBy: sum
+		sourceColumn: Téléphone
+
+		annotation SummarizationSetBy = Automatic
+
+	column Numéro_Ordre
+		dataType: string
+		lineageTag: 2ee32de6-73d3-43cf-ae68-b814ea213cc4
+		summarizeBy: none
+		sourceColumn: Numéro_Ordre
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Personnel_Médical = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\aagogue\Desktop\FORMATION CLAUDE\JOUIR 2\Claude pour Power BI\CongoSantePlus_Base_Donnees.xlsx"), null, true),
+				    Personnel_Médical_Sheet = Source{[Item="Personnel_Médical",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(Personnel_Médical_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"ID_Personnel", type text}, {"Nom", type text}, {"Prénom", type text}, {"Sexe", type text}, {"Poste", type text}, {"ID_Structure", type text}, {"Ville_Affectation", type text}, {"Date_Embauche", type date}, {"Salaire_Base_USD", Int64.Type}, {"Type_Contrat", type text}, {"Statut", type text}, {"Email_Professionnel", type text}, {"Téléphone", Int64.Type}, {"Numéro_Ordre", type text}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

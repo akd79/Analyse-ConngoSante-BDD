@@ -1,0 +1,321 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 177
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1543.7245333609485,
+            "y": 379.8623654090818
+          },
+          "nodeIndex": "Achats_Médicaments",
+          "nodeLineageTag": "9bd49279-6d37-47a7-b4e9-67fdeb9eab32",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2635.0572858840305,
+            "y": 470.77215875947786
+          },
+          "nodeIndex": "Campagnes_Sensibilisation",
+          "nodeLineageTag": "a575c4fc-f98c-45d2-941c-3644b784cb31",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2401.0572858840305,
+            "y": 482.77215875947786
+          },
+          "nodeIndex": "Classes_Thérapeutiques",
+          "nodeLineageTag": "8875efcd-dcfe-44cc-bfe7-edc349ec9683",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 528.97053953465388,
+            "y": 534.24867891403551
+          },
+          "nodeIndex": "Consultations",
+          "nodeLineageTag": "dfea604b-99b6-43e4-a69d-8db514043c86",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 832.94993013091084,
+            "y": 24.673467134421116
+          },
+          "nodeIndex": "Détails_Consultations",
+          "nodeLineageTag": "72835525-3c55-4634-8d6b-7b1113c47366",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2919.0572858840305,
+            "y": 532.77215875947786
+          },
+          "nodeIndex": "Dictionnaire_Données",
+          "nodeLineageTag": "d7afb2af-9373-4164-854c-f0c05e2aa015",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 339.854935943511,
+            "y": 891.544317518956
+          },
+          "nodeIndex": "Évacuations_Sanitaires",
+          "nodeLineageTag": "412c72dd-1906-43e4-b2f4-bd4e9c1a8595",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3203.0572858840305,
+            "y": 532.77215875947786
+          },
+          "nodeIndex": "Fabricants_Pharmaceutiques",
+          "nodeLineageTag": "18e2da6a-4385-46b5-8561-daaf8e1d54fb",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1682.9647543418528,
+            "y": -50
+          },
+          "nodeIndex": "Fournisseurs_Pharmaceutiques",
+          "nodeLineageTag": "b95f2d76-e48c-4c0f-a2ee-0e21ca93caa0",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1325.645977205018,
+            "y": 735.26618101829922
+          },
+          "nodeIndex": "Inventaires_Pharmacie",
+          "nodeLineageTag": "7a1f5345-771d-4f58-8719-e66389e1dcb7",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3487.0572858840305,
+            "y": 556.77215875947786
+          },
+          "nodeIndex": "KPI_Global",
+          "nodeLineageTag": "80be9d2a-d714-46c3-a502-40b93dcb3a9b",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1255.2839268960101,
+            "y": 265.55004923676233
+          },
+          "nodeIndex": "Médicaments",
+          "nodeLineageTag": "0b645b34-d4e4-48a0-80a9-f0efa4d1ff57",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3771.0572858840305,
+            "y": 470.77215875947786
+          },
+          "nodeIndex": "Objectifs_Sanitaires",
+          "nodeLineageTag": "42738951-a7c3-4aaa-9889-3d720a3f31bb",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 130.88723522597866,
+            "y": 201.49671119519508
+          },
+          "nodeIndex": "Paiements",
+          "nodeLineageTag": "d17062d3-0f8d-43a2-a535-f7c492ec50af",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4055.0572858840305,
+            "y": 556.77215875947786
+          },
+          "nodeIndex": "Paramètres",
+          "nodeLineageTag": "691599a7-0945-442c-a10d-b390a1c33bcc",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 423.81023336991052,
+            "y": 177.01697734099071
+          },
+          "nodeIndex": "Patients",
+          "nodeLineageTag": "8ff1f9c0-3e9d-46d5-b36d-e161b5592d06",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1613.2130727438687,
+            "y": 736.26799222097941
+          },
+          "nodeIndex": "Personnel_Médical",
+          "nodeLineageTag": "6ca4d0bb-7e7a-4a29-95bc-7d951f97afa2",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 554.730179991705
+          },
+          "nodeIndex": "Programmes_Gratuité",
+          "nodeLineageTag": "afadc9d7-6ad4-4a4c-a9e4-499f9fbaded4",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4339.0572858840305,
+            "y": 520.77215875947786
+          },
+          "nodeIndex": "Relations",
+          "nodeLineageTag": "db9cf11c-8a29-4f7f-ba68-c6213ccd8e9c",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 818.88023507852836,
+            "y": 381.83917794535319
+          },
+          "nodeIndex": "Retours_Médicaments",
+          "nodeLineageTag": "03cdb784-9ccc-49e5-a7dc-295eb7855a0f",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2117.0572858840305,
+            "y": 470.77215875947786
+          },
+          "nodeIndex": "Sous_Classes_Thérapeutiques",
+          "nodeLineageTag": "d35b18c9-0f0e-4e26-bc67-e0e5a908c2b6",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1833.0572858840305,
+            "y": 306.40397824013621
+          },
+          "nodeIndex": "Stocks_Pharmacie",
+          "nodeLineageTag": "285e4fd5-06a2-4030-98e1-6aadca847378",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1035.9775602033867,
+            "y": 735.23700306357546
+          },
+          "nodeIndex": "Structures_Sanitaires",
+          "nodeLineageTag": "5734a784-3517-4086-9b03-c02233922d5d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Toutes les tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Toutes les tables",
+  "defaultDiagram": "Toutes les tables"
+}

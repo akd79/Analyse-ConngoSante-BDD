@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__mcp-registry__search_mcp_registry",
+      "Bash(python -c \"import openpyxl; print\\('openpyxl ok'\\)\")",
+      "Bash(python -c \"import pandas; print\\('pandas ok'\\)\")",
+      "Bash(python3)",
+      "Bash(python \"C:\\\\Users\\\\aagogue\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\C--Users-aagogue-Desktop-FORMATION-CLAUDE-JOUIR-2-Claude-pour-Power-BI\\\\23accd21-7803-4d0a-bc04-dca16ec0da74\\\\scratchpad\\\\xl_inspect.py\")",
+      "Bash(python \"C:\\\\Users\\\\aagogue\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\C--Users-aagogue-Desktop-FORMATION-CLAUDE-JOUIR-2-Claude-pour-Power-BI\\\\23accd21-7803-4d0a-bc04-dca16ec0da74\\\\scratchpad\\\\xl_inspect2.py\")",
+      "Bash(python \"C:\\\\Users\\\\aagogue\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\C--Users-aagogue-Desktop-FORMATION-CLAUDE-JOUIR-2-Claude-pour-Power-BI\\\\23accd21-7803-4d0a-bc04-dca16ec0da74\\\\scratchpad\\\\xl_inspect3.py\")",
+      "Bash(python \"C:\\\\Users\\\\aagogue\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\C--Users-aagogue-Desktop-FORMATION-CLAUDE-JOUIR-2-Claude-pour-Power-BI\\\\23accd21-7803-4d0a-bc04-dca16ec0da74\\\\scratchpad\\\\xl_inspect4.py\")",
+      "Bash(npx --yes @microsoft/powerbi-report-authoring-cli@latest --version)",
+      "Bash(npx --yes @microsoft/powerbi-desktop-bridge-cli@latest --version)",
+      "PowerShell(node --version)",
+      "PowerShell(npm --version)",
+      "PowerShell(winget install --id OpenJS.NodeJS.LTS -e --accept-package-agreements --accept-source-agreements)",
+      "Bash(powershell.exe -NoProfile -Command \"Get-Command PBIDesktop.exe -ErrorAction SilentlyContinue; Test-Path 'C:\\\\Program Files\\\\Microsoft Power BI Desktop\\\\bin\\\\PBIDesktop.exe'; Test-Path 'C:\\\\Program Files \\(x86\\)\\\\Microsoft Power BI Desktop\\\\bin\\\\PBIDesktop.exe'\")",
+      "Bash(ls -la \"/c/Users/aagogue/AppData/Roaming/npm\" 2>&1 | head -20)",
+      "Read(//c/Users/aagogue/AppData/Local/Microsoft/Power BI Desktop/AutoRecovery/**)",
+      "Bash(python \"/c/Users/aagogue/AppData/Local/Temp/claude/C--Users-aagogue-Desktop-FORMATION-CLAUDE-JOUIR-2-Claude-pour-Power-BI/23accd21-7803-4d0a-bc04-dca16ec0da74/scratchpad/quote_tables.py\")",
+      "Bash(echo \"exit=$?\")",
+      "Bash(python \"/c/Users/aagogue/AppData/Local/Temp/claude/C--Users-aagogue-Desktop-FORMATION-CLAUDE-JOUIR-2-Claude-pour-Power-BI/23accd21-7803-4d0a-bc04-dca16ec0da74/scratchpad/quote_tables.py\" --apply)",
+      "Bash(grep -n \"PAGE 6\" -A 60 \"/c/Users/aagogue/AppData/Local/Temp/claude/C--Users-aagogue-Desktop-FORMATION-CLAUDE-JOUIR-2-Claude-pour-Power-BI/23accd21-7803-4d0a-bc04-dca16ec0da74/scratchpad/build_pages.js\" | head -70)"
+    ]
+  }
+}

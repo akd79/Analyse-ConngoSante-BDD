@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "CongoSante_bdd"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "4e3235dc-4ffe-4e43-9cc1-fdd3a68046af"
+  }
+}

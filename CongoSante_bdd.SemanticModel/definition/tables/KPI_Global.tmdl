@@ -1,0 +1,34 @@
+table KPI_Global
+	lineageTag: 80be9d2a-d714-46c3-a502-40b93dcb3a9b
+
+	column Indicateur
+		dataType: string
+		lineageTag: 2f62c155-6c5d-4a31-ae79-f1abda3a65a8
+		summarizeBy: none
+		sourceColumn: Indicateur
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valeur
+		dataType: double
+		lineageTag: a48636e4-9a4a-4d6f-bf17-17c16b2038c6
+		summarizeBy: sum
+		sourceColumn: Valeur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition KPI_Global = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\aagogue\Desktop\FORMATION CLAUDE\JOUIR 2\Claude pour Power BI\CongoSantePlus_Base_Donnees.xlsx"), null, true),
+				    KPI_Global_Sheet = Source{[Item="KPI_Global",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(KPI_Global_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"Indicateur", type text}, {"Valeur", type number}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

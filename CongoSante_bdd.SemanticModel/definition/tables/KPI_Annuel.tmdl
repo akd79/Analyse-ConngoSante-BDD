@@ -1,0 +1,94 @@
+/// Indicateurs clés pré-agrégés par année (2021-2025), utilisés pour le contrôle de cohérence des mesures calculées
+table KPI_Annuel
+	lineageTag: 4b5c6d7e-8f9a-4b4c-d95e-6f7a8b9c0d1e
+
+	column Année
+		dataType: int64
+		formatString: 0
+		lineageTag: 5c6d7e8f-9a0b-4c5d-ea6f-7a8b9c0d1e2f
+		summarizeBy: none
+		sourceColumn: Année
+
+		annotation SummarizationSetBy = Automatic
+
+	column Recettes_Réalisées_USD
+		dataType: double
+		lineageTag: 6d7e8f9a-0b1c-4d6e-fb7a-8b9c0d1e2f3a
+		summarizeBy: sum
+		sourceColumn: Recettes_Réalisées_USD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Excédent_Réalisé_USD
+		dataType: double
+		lineageTag: 7e8f9a0b-1c2d-4e7f-ac8b-9c0d1e2f3a4b
+		summarizeBy: sum
+		sourceColumn: Excédent_Réalisé_USD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Marge_Nette_%
+		dataType: double
+		lineageTag: 8f9a0b1c-2d3e-4f8a-bd9c-0d1e2f3a4b5c
+		summarizeBy: none
+		sourceColumn: Marge_Nette_%
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Nombre_Consultations
+		dataType: int64
+		formatString: 0
+		lineageTag: 9a0b1c2d-3e4f-4a9b-ce0d-1e2f3a4b5c6d
+		summarizeBy: sum
+		sourceColumn: Nombre_Consultations
+
+		annotation SummarizationSetBy = Automatic
+
+	column Facture_Moyenne_USD
+		dataType: double
+		lineageTag: 0b1c2d3e-4f5a-4b0c-df1e-2f3a4b5c6d7e
+		summarizeBy: none
+		sourceColumn: Facture_Moyenne_USD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Patients_Actifs
+		dataType: int64
+		formatString: 0
+		lineageTag: 1c2d3e4f-5a6b-4c1d-e02f-3a4b5c6d7e8f
+		summarizeBy: sum
+		sourceColumn: Patients_Actifs
+
+		annotation SummarizationSetBy = Automatic
+
+	column Taux_Retour_Médicaments_%
+		dataType: double
+		lineageTag: 2d3e4f5a-6b7c-4d2e-f130-4a5b6c7d8e9f
+		summarizeBy: none
+		sourceColumn: Taux_Retour_Médicaments_%
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition KPI_Annuel = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\aagogue\Desktop\FORMATION CLAUDE\JOUIR 2\Claude pour Power BI\CongoSantePlus_Base_Donnees.xlsx"), null, true),
+				    KPI_Annuel_Sheet = Source{[Item="KPI_Annuel",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(KPI_Annuel_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"Année", Int64.Type}, {"Recettes_Réalisées_USD", type number}, {"Excédent_Réalisé_USD", type number}, {"Marge_Nette_%", type number}, {"Nombre_Consultations", Int64.Type}, {"Facture_Moyenne_USD", type number}, {"Patients_Actifs", Int64.Type}, {"Taux_Retour_Médicaments_%", type number}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

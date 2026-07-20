@@ -1,0 +1,127 @@
+table Fournisseurs_Pharmaceutiques
+	lineageTag: b95f2d76-e48c-4c0f-a2ee-0e21ca93caa0
+
+	column ID_Fournisseur
+		dataType: string
+		lineageTag: 50714f72-32fb-47fe-953c-f3fd706c63a3
+		summarizeBy: none
+		sourceColumn: ID_Fournisseur
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nom_Fournisseur
+		dataType: string
+		lineageTag: 2145926c-137d-4363-b43b-d7eef8646f91
+		summarizeBy: none
+		sourceColumn: Nom_Fournisseur
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pays
+		dataType: string
+		lineageTag: cb57005b-95fb-4254-8141-1e5bd436b656
+		summarizeBy: none
+		sourceColumn: Pays
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ville
+		dataType: string
+		lineageTag: 2214bb53-3020-43fc-8f58-fc19725cff67
+		summarizeBy: none
+		sourceColumn: Ville
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type_Fournisseur
+		dataType: string
+		lineageTag: 173bd2f1-cff2-40d8-bd12-bbd8e095afac
+		summarizeBy: none
+		sourceColumn: Type_Fournisseur
+
+		annotation SummarizationSetBy = Automatic
+
+	column Contact_Referent
+		dataType: string
+		lineageTag: 57a1a829-fc28-4073-ae22-549ab4f4df96
+		summarizeBy: none
+		sourceColumn: Contact_Referent
+
+		annotation SummarizationSetBy = Automatic
+
+	column Téléphone
+		dataType: int64
+		formatString: 0
+		lineageTag: d7772fbd-d1aa-44d1-b3e6-f211a2d2d02a
+		summarizeBy: sum
+		sourceColumn: Téléphone
+
+		annotation SummarizationSetBy = Automatic
+
+	column Email
+		dataType: string
+		lineageTag: b9ab4e56-aa5f-497b-b6a7-b0a984103c53
+		summarizeBy: none
+		sourceColumn: Email
+
+		annotation SummarizationSetBy = Automatic
+
+	column Délai_Livraison_Moyen_Jours
+		dataType: int64
+		formatString: 0
+		lineageTag: a2f09999-eade-4909-a316-949b8f996cae
+		summarizeBy: sum
+		sourceColumn: Délai_Livraison_Moyen_Jours
+
+		annotation SummarizationSetBy = Automatic
+
+	column Score_Fiabilité
+		dataType: double
+		lineageTag: afe3cb65-b358-4c5d-838f-0e5ebaa17730
+		summarizeBy: sum
+		sourceColumn: Score_Fiabilité
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Devise_Paiement
+		dataType: string
+		lineageTag: 8a5702be-f553-4f94-b4b5-a611e2725af5
+		summarizeBy: none
+		sourceColumn: Devise_Paiement
+
+		annotation SummarizationSetBy = Automatic
+
+	column Statut
+		dataType: string
+		lineageTag: b2384862-cc53-47ae-b20c-c88b42069049
+		summarizeBy: none
+		sourceColumn: Statut
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date_Partenariat
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 43377b3b-3995-462a-8c23-8fb2c20b3bc9
+		summarizeBy: none
+		sourceColumn: Date_Partenariat
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Fournisseurs_Pharmaceutiques = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\aagogue\Desktop\FORMATION CLAUDE\JOUIR 2\Claude pour Power BI\CongoSantePlus_Base_Donnees.xlsx"), null, true),
+				    Fournisseurs_Pharmaceutiques_Sheet = Source{[Item="Fournisseurs_Pharmaceutiques",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(Fournisseurs_Pharmaceutiques_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"ID_Fournisseur", type text}, {"Nom_Fournisseur", type text}, {"Pays", type text}, {"Ville", type text}, {"Type_Fournisseur", type text}, {"Contact_Referent", type text}, {"Téléphone", Int64.Type}, {"Email", type text}, {"Délai_Livraison_Moyen_Jours", Int64.Type}, {"Score_Fiabilité", type number}, {"Devise_Paiement", type text}, {"Statut", type text}, {"Date_Partenariat", type date}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

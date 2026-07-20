@@ -1,0 +1,152 @@
+table Structures_Sanitaires
+	lineageTag: 5734a784-3517-4086-9b03-c02233922d5d
+
+	/// Nombre total de structures sanitaires du réseau
+	measure 'Nombre de Structures' = COUNTROWS('Structures_Sanitaires')
+		formatString: #,##0
+		displayFolder: Structures
+		lineageTag: 5da0d16e-128b-4e4e-ad94-457759a7c1f4
+
+	/// Structures actuellement en activité
+	measure 'Nombre de Structures Actives' = CALCULATE([Nombre de Structures], 'Structures_Sanitaires'[Statut] = "Actif")
+		formatString: #,##0
+		displayFolder: Structures
+		lineageTag: 89a31449-b7ee-462c-bd12-9c457977f697
+
+	/// Somme des objectifs mensuels de recettes fixés à l'ensemble des structures
+	measure 'Objectif Recettes Mensuel Total USD' = SUM('Structures_Sanitaires'[Objectif_Recettes_Mensuel_USD])
+		formatString: $#,##0
+		displayFolder: Structures
+		lineageTag: 352f28ef-0ce8-45e0-87a6-c0a389748228
+
+	column ID_Structure
+		dataType: string
+		lineageTag: eeda2a3a-e00a-47fa-a19c-2c45646e0e1e
+		summarizeBy: none
+		sourceColumn: ID_Structure
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nom_Structure
+		dataType: string
+		lineageTag: d3a6cfa2-185b-469f-b4ea-870ce9a5dd7e
+		summarizeBy: none
+		sourceColumn: Nom_Structure
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type_Structure
+		dataType: string
+		lineageTag: 13c7615c-f518-4963-b512-8bc94ec15f61
+		summarizeBy: none
+		sourceColumn: Type_Structure
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ville
+		dataType: string
+		lineageTag: af2b96cc-3997-44be-9c9c-b1850bdc13d2
+		summarizeBy: none
+		sourceColumn: Ville
+
+		annotation SummarizationSetBy = Automatic
+
+	column Province
+		dataType: string
+		lineageTag: ecafa8dc-8cc5-4cbf-a4a9-5fb9294aaf12
+		summarizeBy: none
+		sourceColumn: Province
+
+		annotation SummarizationSetBy = Automatic
+
+	column Commune
+		dataType: string
+		lineageTag: 20c72fc7-4471-4aee-95fb-38465d6c50ea
+		summarizeBy: none
+		sourceColumn: Commune
+
+		annotation SummarizationSetBy = Automatic
+
+	column Adresse
+		dataType: string
+		lineageTag: 2766fda5-3e49-4f00-ac2d-1bfc69f68d86
+		summarizeBy: none
+		sourceColumn: Adresse
+
+		annotation SummarizationSetBy = Automatic
+
+	column Surface_m2
+		dataType: int64
+		formatString: 0
+		lineageTag: c097653e-59bd-40dc-87e6-26937032b7e5
+		summarizeBy: sum
+		sourceColumn: Surface_m2
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date_Ouverture
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: e30c7b5e-3207-4b98-96f0-67952259960f
+		summarizeBy: none
+		sourceColumn: Date_Ouverture
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Description
+		dataType: string
+		lineageTag: b537603d-174d-4767-80a8-4979355787f4
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nb_Personnel_Cible
+		dataType: int64
+		formatString: 0
+		lineageTag: 9c759d12-3d67-4a59-a38b-1f1fa24fcf9d
+		summarizeBy: sum
+		sourceColumn: Nb_Personnel_Cible
+
+		annotation SummarizationSetBy = Automatic
+
+	column Objectif_Recettes_Mensuel_USD
+		dataType: int64
+		formatString: 0
+		lineageTag: cdc7e93e-7fe7-45dc-809c-52e9230387b8
+		summarizeBy: sum
+		sourceColumn: Objectif_Recettes_Mensuel_USD
+
+		annotation SummarizationSetBy = Automatic
+
+	column Statut
+		dataType: string
+		lineageTag: bc51ac4b-2cca-45af-901a-f048f948e1e5
+		summarizeBy: none
+		sourceColumn: Statut
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Responsable
+		dataType: string
+		lineageTag: ee26e1da-fb48-475a-b718-91913265f378
+		summarizeBy: none
+		sourceColumn: ID_Responsable
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Structures_Sanitaires = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\aagogue\Desktop\FORMATION CLAUDE\JOUIR 2\Claude pour Power BI\CongoSantePlus_Base_Donnees.xlsx"), null, true),
+				    Structures_Sanitaires_Sheet = Source{[Item="Structures_Sanitaires",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(Structures_Sanitaires_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"ID_Structure", type text}, {"Nom_Structure", type text}, {"Type_Structure", type text}, {"Ville", type text}, {"Province", type text}, {"Commune", type text}, {"Adresse", type text}, {"Surface_m2", Int64.Type}, {"Date_Ouverture", type date}, {"Description", type text}, {"Nb_Personnel_Cible", Int64.Type}, {"Objectif_Recettes_Mensuel_USD", Int64.Type}, {"Statut", type text}, {"ID_Responsable", type text}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

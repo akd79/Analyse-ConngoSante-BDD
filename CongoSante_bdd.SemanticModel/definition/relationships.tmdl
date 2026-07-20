@@ -1,0 +1,122 @@
+relationship Médicaments_Fabricants
+	fromColumn: Médicaments.ID_Fabricant
+	toColumn: Fabricants_Pharmaceutiques.ID_Fabricant
+
+relationship Calendrier_Consultations
+	fromColumn: Consultations.Date_Consultation
+	toColumn: Calendrier.Date
+
+relationship Calendrier_Retours_Médicaments
+	fromColumn: Retours_Médicaments.Date_Retour
+	toColumn: Calendrier.Date
+
+relationship Calendrier_Achats_Médicaments
+	fromColumn: Achats_Médicaments.Date_Commande_Fournisseur
+	toColumn: Calendrier.Date
+
+relationship Calendrier_Inventaires_Pharmacie
+	fromColumn: Inventaires_Pharmacie.Date_Inventaire
+	toColumn: Calendrier.Date
+
+relationship AutoDetected_787d2067-cc63-4515-9ecb-b068eb526d11
+	fromColumn: Achats_Médicaments.ID_Fournisseur
+	toColumn: Fournisseurs_Pharmaceutiques.ID_Fournisseur
+
+relationship AutoDetected_2496f535-4b51-4428-a345-5ad1a087073a
+	fromColumn: Médicaments.ID_Fournisseur
+	toColumn: Fournisseurs_Pharmaceutiques.ID_Fournisseur
+
+relationship AutoDetected_724da203-1984-48cf-baa3-8961e51e4a47
+	isActive: false
+	fromColumn: Achats_Médicaments.ID_Médicament
+	toColumn: Médicaments.ID_Médicament
+
+relationship AutoDetected_2ae127a2-b6d0-468a-90b0-2153ee54b417
+	fromColumn: Détails_Consultations.ID_Médicament
+	toColumn: Médicaments.ID_Médicament
+
+relationship AutoDetected_e38edf9e-4596-4eb5-946a-7c8512b6ec40
+	fromColumn: Inventaires_Pharmacie.ID_Médicament
+	toColumn: Médicaments.ID_Médicament
+
+relationship AutoDetected_2f19c9ec-1a53-4be5-abcd-a4f088966092
+	fromColumn: Retours_Médicaments.ID_Médicament
+	toColumn: Médicaments.ID_Médicament
+
+relationship AutoDetected_c4031248-7292-4d5e-bd4c-769b1ba96d6f
+	fromColumn: Stocks_Pharmacie.ID_Médicament
+	toColumn: Médicaments.ID_Médicament
+
+relationship AutoDetected_4ecb003b-56e5-4930-8d66-877277717d8f
+	fromColumn: Achats_Médicaments.ID_Structure
+	toColumn: Structures_Sanitaires.ID_Structure
+
+relationship AutoDetected_04233707-607a-4137-b7dc-1a8a2fe5c403
+	fromColumn: Consultations.ID_Structure
+	toColumn: Structures_Sanitaires.ID_Structure
+
+relationship AutoDetected_c03ad3f9-f9b9-421d-b7bd-bc22d4910721
+	fromColumn: Inventaires_Pharmacie.ID_Structure
+	toColumn: Structures_Sanitaires.ID_Structure
+
+relationship AutoDetected_5e7a00b0-bb7e-47dc-90d1-cc39b8e0ea4d
+	fromColumn: Personnel_Médical.ID_Structure
+	toColumn: Structures_Sanitaires.ID_Structure
+
+relationship AutoDetected_b7a9971b-4d5d-49a3-aed8-7568699fc842
+	fromColumn: Retours_Médicaments.ID_Structure
+	toColumn: Structures_Sanitaires.ID_Structure
+
+relationship AutoDetected_f84ce906-a5dc-45b3-bc0c-90674d6ebe6d
+	fromColumn: Stocks_Pharmacie.ID_Structure
+	toColumn: Structures_Sanitaires.ID_Structure
+
+relationship AutoDetected_ca7d2948-2010-4eb6-a25c-02bc0feb9946
+	fromColumn: Sous_Classes_Thérapeutiques.ID_Classe
+	toColumn: Classes_Thérapeutiques.ID_Classe
+
+relationship AutoDetected_98b708c3-adbc-4ace-bba4-336a416e5c3b
+	fromColumn: Détails_Consultations.ID_Consultation
+	toColumn: Consultations.ID_Consultation
+
+relationship AutoDetected_5247d463-d600-45f5-af6c-9b5a06d3b83e
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Évacuations_Sanitaires.ID_Consultation
+	toColumn: Consultations.ID_Consultation
+
+relationship AutoDetected_f6b443f9-99c4-4ebc-bd8f-4c5ab3a3ecbd
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Paiements.ID_Consultation
+	toColumn: Consultations.ID_Consultation
+
+relationship AutoDetected_5b7ae8cb-4827-407b-a948-a21c7e110d50
+	isActive: false
+	fromColumn: Retours_Médicaments.ID_Consultation
+	toColumn: Consultations.ID_Consultation
+
+relationship AutoDetected_68cc35df-40a7-4be8-88db-7541f9f10ac9
+	fromColumn: Consultations.ID_Patient
+	toColumn: Patients.ID_Patient
+
+relationship AutoDetected_c94ce931-ed34-4d26-b170-01f1aa1b7da1
+	isActive: false
+	fromColumn: Paiements.ID_Patient
+	toColumn: Patients.ID_Patient
+
+relationship AutoDetected_ba3d3846-3091-417b-809c-ffa498b6e8ae
+	fromColumn: Retours_Médicaments.ID_Patient
+	toColumn: Patients.ID_Patient
+
+relationship AutoDetected_796cd490-b3e4-4195-9a20-a54dc082680c
+	fromColumn: Consultations.ID_Programme
+	toColumn: Programmes_Gratuité.ID_Programme
+
+relationship AutoDetected_664b59c7-a7cf-49a6-9b98-ccebfae4e163
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Retours_Médicaments.ID_Détail
+	toColumn: Détails_Consultations.ID_Détail
+

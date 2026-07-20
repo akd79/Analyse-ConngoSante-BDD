@@ -1,0 +1,51 @@
+table Classes_Thérapeutiques
+	lineageTag: 8875efcd-dcfe-44cc-bfe7-edc349ec9683
+
+	column ID_Classe
+		dataType: string
+		lineageTag: 2b2653ac-545e-456d-bfcf-22edf6740ce7
+		summarizeBy: none
+		sourceColumn: ID_Classe
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nom_Classe
+		dataType: string
+		lineageTag: 90360f41-be3b-4750-ada3-57a7ef1a0417
+		summarizeBy: none
+		sourceColumn: Nom_Classe
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nb_Médicaments
+		dataType: int64
+		formatString: 0
+		lineageTag: 1c03c92e-8951-434d-949a-22d21f8931e5
+		summarizeBy: none
+		sourceColumn: Nb_Médicaments
+
+		annotation SummarizationSetBy = Automatic
+
+	column Recettes_Générées_USD
+		dataType: double
+		lineageTag: 002204c4-9cc5-490b-863d-0340138595b7
+		summarizeBy: none
+		sourceColumn: Recettes_Générées_USD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Classes_Thérapeutiques = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\aagogue\Desktop\FORMATION CLAUDE\JOUIR 2\Claude pour Power BI\CongoSantePlus_Base_Donnees.xlsx"), null, true),
+				    Classes_Thérapeutiques_Sheet = Source{[Item="Classes_Thérapeutiques",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(Classes_Thérapeutiques_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"ID_Classe", type text}, {"Nom_Classe", type text}, {"Nb_Médicaments", Int64.Type}, {"Recettes_Générées_USD", type number}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,104 @@
+table Inventaires_Pharmacie
+	lineageTag: 7a1f5345-771d-4f58-8719-e66389e1dcb7
+
+	column ID_Inventaire
+		dataType: string
+		lineageTag: a1107b47-9512-4b2c-b694-579fd3db584e
+		summarizeBy: none
+		sourceColumn: ID_Inventaire
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Structure
+		dataType: string
+		lineageTag: 9e2e80dc-8e8e-4be2-bdb6-476d26b4e9f5
+		summarizeBy: none
+		sourceColumn: ID_Structure
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Médicament
+		dataType: string
+		lineageTag: 5e942f2c-8985-4bff-b294-112c4bd1c0df
+		summarizeBy: none
+		sourceColumn: ID_Médicament
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date_Inventaire
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 01029915-cdfc-453c-9491-c8b01e8a7516
+		summarizeBy: none
+		sourceColumn: Date_Inventaire
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Stock_Théorique
+		dataType: int64
+		formatString: 0
+		lineageTag: c1881e16-001d-4694-8d94-e8af82aad6ad
+		summarizeBy: sum
+		sourceColumn: Stock_Théorique
+
+		annotation SummarizationSetBy = Automatic
+
+	column Stock_Compté
+		dataType: int64
+		formatString: 0
+		lineageTag: 5d8191a9-627a-4b68-b77a-170f9e6a57f3
+		summarizeBy: sum
+		sourceColumn: Stock_Compté
+
+		annotation SummarizationSetBy = Automatic
+
+	column Écart
+		dataType: int64
+		formatString: 0
+		lineageTag: e03adb4b-19f9-40c2-98ab-de12fe3af895
+		summarizeBy: sum
+		sourceColumn: Écart
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valeur_Écart_USD
+		dataType: double
+		lineageTag: eaa45e00-f45c-4bc2-8dd1-38661fc0367f
+		summarizeBy: sum
+		sourceColumn: Valeur_Écart_USD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ID_Responsable
+		dataType: string
+		lineageTag: 666f5439-36e6-434b-afc5-5554b3e7fff4
+		summarizeBy: none
+		sourceColumn: ID_Responsable
+
+		annotation SummarizationSetBy = Automatic
+
+	column Commentaire
+		dataType: string
+		lineageTag: 335c789e-9384-48a2-852f-76427c89f21a
+		summarizeBy: none
+		sourceColumn: Commentaire
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Inventaires_Pharmacie = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\aagogue\Desktop\FORMATION CLAUDE\JOUIR 2\Claude pour Power BI\CongoSantePlus_Base_Donnees.xlsx"), null, true),
+				    Inventaires_Pharmacie_Sheet = Source{[Item="Inventaires_Pharmacie",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(Inventaires_Pharmacie_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"ID_Inventaire", type text}, {"ID_Structure", type text}, {"ID_Médicament", type text}, {"Date_Inventaire", type date}, {"Stock_Théorique", Int64.Type}, {"Stock_Compté", Int64.Type}, {"Écart", Int64.Type}, {"Valeur_Écart_USD", type number}, {"ID_Responsable", type text}, {"Commentaire", type text}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_ResultType = Table
+
